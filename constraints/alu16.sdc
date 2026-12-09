@@ -1,0 +1,10 @@
+# alu16_top timing constraints (sky130A, sky130_fd_sc_hd) -- 66.7 MHz (15.0 ns) signoff-clean target
+create_clock -name clk -period 15.0 [get_ports clk]
+set_clock_uncertainty 0.25 [get_clocks clk]
+set_clock_transition  0.15 [get_clocks clk]
+set_input_delay 2.0 -clock [get_clocks clk] [get_ports {a[*] b[*] op[*]}]
+set_input_delay 3.0 -clock [get_clocks clk] [get_ports en]
+set_input_delay 2.0 -clock [get_clocks clk] [get_ports rst_n]
+set_output_delay 2.0 -clock [get_clocks clk] [all_outputs]
+set_driving_cell -lib_cell sky130_fd_sc_hd__inv_2 -pin Y [get_ports {a[*] b[*] op[*] en rst_n}]
+set_load 0.03 [all_outputs]

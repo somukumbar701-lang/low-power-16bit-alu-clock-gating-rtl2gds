@@ -1,0 +1,7 @@
+variant    duty   total_power_W
+gated      100    7.60e-04
+gated      50     3.90e-04
+gated      10     9.38e-05
+baseline   100    7.87e-04
+baseline   50     5.41e-04
+baseline   10     3.43e-04

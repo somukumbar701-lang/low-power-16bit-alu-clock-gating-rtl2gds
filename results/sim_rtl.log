@@ -1,0 +1,20 @@
+---- functional coverage (executed ops: count | flag bins seen as 0/1)
+op  0 :   1166 | z 01  c 01  n 01  v 01
+op  1 :   1131 | z 01  c 01  n 01  v 01
+op  2 :   1172 | z 01  c 0-  n 01  v 0-
+op  3 :   1172 | z 01  c 0-  n 01  v 0-
+op  4 :   1144 | z 01  c 0-  n 01  v 0-
+op  5 :   1181 | z 01  c 0-  n 01  v 0-
+op  6 :   1194 | z 01  c 0-  n 01  v 0-
+op  7 :   1069 | z 01  c 0-  n 01  v 0-
+op  8 :   1190 | z 01  c 01  n 01  v 0-
+op  9 :   1155 | z 01  c 01  n 01  v 0-
+op 10 :   1153 | z 01  c 01  n 01  v 0-
+op 11 :   1112 | z 01  c 01  n 01  v 01
+op 12 :   1145 | z 01  c 01  n 01  v 01
+op 13 :   1158 | z 01  c 0-  n 01  v 0-
+op 14 :   1142 | z 01  c 01  n 0-  v 01
+op 15 :   1174 | z 01  c 01  n 0-  v 01
+clock gating: enabled clk edges = 18460, gclk edges = 18460
+TB_PASS : 23669 cycles checked, 0 errors
+tb/tb_alu16.v:229: $finish called at 2366900000 (1ps)

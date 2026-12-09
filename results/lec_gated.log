@@ -1,0 +1,2077 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Loaded SDC plugin
+
+-- Executing script file `build/lec_gated.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/clock_gate.v
+Parsing SystemVerilog input from `rtl/clock_gate.v' to AST representation.
+Generating RTLIL representation for module `\clock_gate'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu16_core.v
+Parsing SystemVerilog input from `rtl/alu16_core.v' to AST representation.
+Generating RTLIL representation for module `\alu16_core'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/alu16_top.v
+Parsing SystemVerilog input from `rtl/alu16_top.v' to AST representation.
+Generating RTLIL representation for module `\alu16_top'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: lec/sky130_icg_bb.v
+Parsing SystemVerilog input from `lec/sky130_icg_bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_1'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \alu16_top
+Used module:     \alu16_core
+Used module:     \clock_gate
+Used module:         \sky130_fd_sc_hd__dlclkp_1
+
+5.2. Analyzing design hierarchy..
+Top module:  \alu16_top
+Used module:     \alu16_core
+Used module:     \clock_gate
+Used module:         \sky130_fd_sc_hd__dlclkp_1
+Removed 0 unused modules.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/alu16_top.v:41$33 in module alu16_top.
+Removed 1 dead cases from process $proc$rtl/alu16_core.v:49$22 in module alu16_core.
+Marked 1 switch rules as full_case in process $proc$rtl/alu16_core.v:49$22 in module alu16_core.
+Removed a total of 1 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+     1/8: $0\op_q[3:0]
+     2/8: $0\b_q[15:0]
+     3/8: $0\a_q[15:0]
+     4/8: $0\flag_v[0:0]
+     5/8: $0\flag_n[0:0]
+     6/8: $0\flag_c[0:0]
+     7/8: $0\flag_z[0:0]
+     8/8: $0\y[15:0]
+Creating decoders for process `\alu16_core.$proc$rtl/alu16_core.v:49$22'.
+     1/3: $1\v[0:0]
+     2/3: $1\c[0:0]
+     3/3: $1\y[15:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\alu16_core.\y' from process `\alu16_core.$proc$rtl/alu16_core.v:49$22'.
+No latch inferred for signal `\alu16_core.\c' from process `\alu16_core.$proc$rtl/alu16_core.v:49$22'.
+No latch inferred for signal `\alu16_core.\v' from process `\alu16_core.$proc$rtl/alu16_core.v:49$22'.
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\alu16_top.\y' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$99' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\flag_z' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$104' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\flag_c' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$109' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\flag_n' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$114' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\flag_v' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$119' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\a_q' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$124' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\b_q' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$129' with positive edge clock and positive level reset.
+Creating register for signal `\alu16_top.\op_q' using process `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+  created $adff cell `$procdff$134' with positive edge clock and positive level reset.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\alu16_top.$proc$rtl/alu16_top.v:41$33'.
+Removing empty process `alu16_top.$proc$rtl/alu16_top.v:41$33'.
+Found and cleaned up 1 empty switch in `\alu16_core.$proc$rtl/alu16_core.v:49$22'.
+Removing empty process `alu16_core.$proc$rtl/alu16_core.v:49$22'.
+Cleaned up 2 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sky130_fd_sc_hd__dlclkp_1.
+Optimizing module alu16_top.
+<suppressed ~25 debug messages>
+Optimizing module alu16_core.
+<suppressed ~3 debug messages>
+Optimizing module clock_gate.
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module sky130_fd_sc_hd__dlclkp_1.
+Deleting now unused module alu16_core.
+Deleting now unused module clock_gate.
+<suppressed ~3 debug messages>
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu16_top..
+Removed 9 unused cells and 60 unused wires.
+<suppressed ~10 debug messages>
+
+9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu16_top'.
+<suppressed ~126 debug messages>
+Removed a total of 42 cells.
+
+10. Executing ASYNC2SYNC pass.
+Replacing alu16_top.$procdff$104 ($adff): ARST=\rst_n, D=$0\flag_z[0:0], Q=\flag_z
+Replacing alu16_top.$procdff$109 ($adff): ARST=\rst_n, D=\c_c, Q=\flag_c
+Replacing alu16_top.$procdff$114 ($adff): ARST=\rst_n, D=\y_c [15], Q=\flag_n
+Replacing alu16_top.$procdff$119 ($adff): ARST=\rst_n, D=\u_core.v, Q=\flag_v
+Replacing alu16_top.$procdff$124 ($adff): ARST=\rst_n, D=\a, Q=\a_q
+Replacing alu16_top.$procdff$129 ($adff): ARST=\rst_n, D=\b, Q=\b_q
+Replacing alu16_top.$procdff$134 ($adff): ARST=\rst_n, D=\op, Q=\op_q
+Replacing alu16_top.$procdff$99 ($adff): ARST=\rst_n, D=\y_c, Q=\y
+
+11. Executing Liberty frontend: /home/appu/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Ignoring cell sky130_fd_sc_hd__dlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__dlclkp_4 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_1 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_2 with missing function on output GCLK.
+Ignoring cell sky130_fd_sc_hd__sdlclkp_4 with missing function on output GCLK.
+Imported 422 cell types from liberty file.
+
+12. Executing Verilog-2005 frontend: lec/sky130_icg_bb.v
+Parsing SystemVerilog input from `lec/sky130_icg_bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_1'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: lec/sky130_phys_stubs.v
+Parsing SystemVerilog input from `lec/sky130_phys_stubs.v' to AST representation.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_8'.
+Generating RTLIL representation for module `\sky130_ef_sc_hd__decap_12'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvpwrvgnd_1'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: openlane/runs/gated/final/nl/alu16_top.nl.v
+Parsing Verilog input from `openlane/runs/gated/final/nl/alu16_top.nl.v' to AST representation.
+Generating RTLIL representation for module `\alu16_top'.
+Successfully finished Verilog frontend.
+
+15. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1. Analyzing design hierarchy..
+Top module:  \alu16_top
+Used module:     \sky130_fd_sc_hd__decap_3
+Used module:     \sky130_fd_sc_hd__decap_4
+Used module:     \sky130_fd_sc_hd__decap_8
+Used module:     \sky130_fd_sc_hd__decap_6
+Used module:     \sky130_fd_sc_hd__diode_2
+Used module:     \sky130_fd_sc_hd__inv_6
+Used module:     \sky130_fd_sc_hd__inv_4
+Used module:     \sky130_fd_sc_hd__bufinv_16
+Used module:     \sky130_fd_sc_hd__clkbuf_16
+Used module:     \sky130_fd_sc_hd__buf_2
+Used module:     \sky130_fd_sc_hd__buf_12
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__dlclkp_1
+Used module:     \sky130_fd_sc_hd__dfrtp_2
+Used module:     \sky130_fd_sc_hd__dfrtp_4
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__or3b_1
+Used module:     \sky130_fd_sc_hd__mux2_1
+Used module:     \sky130_fd_sc_hd__a22o_1
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__or3_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__or4_1
+Used module:     \sky130_fd_sc_hd__or4b_1
+Used module:     \sky130_fd_sc_hd__o22a_1
+Used module:     \sky130_fd_sc_hd__a21o_1
+Used module:     \sky130_fd_sc_hd__a211o_1
+Used module:     \sky130_fd_sc_hd__o211a_1
+Used module:     \sky130_fd_sc_hd__a2bb2o_1
+Used module:     \sky130_fd_sc_hd__o21a_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__mux4_1
+Used module:     \sky130_fd_sc_hd__a31o_1
+Used module:     \sky130_fd_sc_hd__a22oi_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__o32a_1
+Used module:     \sky130_fd_sc_hd__a221o_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__o211ai_1
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__a21bo_1
+Used module:     \sky130_fd_sc_hd__inv_2
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__a311o_1
+Used module:     \sky130_fd_sc_hd__o21ba_1
+Used module:     \sky130_fd_sc_hd__and2b_1
+Used module:     \sky130_fd_sc_hd__and2_2
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__o2bb2a_1
+Used module:     \sky130_fd_sc_hd__and2_1
+Used module:     \sky130_fd_sc_hd__o21ai_1
+Used module:     \sky130_fd_sc_hd__a2111o_1
+Used module:     \sky130_fd_sc_hd__o2111a_1
+Used module:     \sky130_fd_sc_hd__and3b_1
+Used module:     \sky130_fd_sc_hd__nor2_2
+Used module:     \sky130_fd_sc_hd__mux4_2
+Used module:     \sky130_fd_sc_hd__o22ai_4
+Used module:     \sky130_fd_sc_hd__o22ai_2
+Used module:     \sky130_fd_sc_hd__nor2_4
+Used module:     \sky130_fd_sc_hd__o21a_4
+Used module:     \sky130_fd_sc_hd__a31oi_2
+Used module:     \sky130_fd_sc_hd__a2111oi_1
+Used module:     \sky130_fd_sc_hd__a21o_4
+Used module:     \sky130_fd_sc_hd__a21oi_4
+Used module:     \sky130_fd_sc_hd__or3b_2
+Used module:     \sky130_fd_sc_hd__or3b_4
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__and2_4
+Used module:     \sky130_fd_sc_hd__or2_4
+Used module:     \sky130_fd_sc_hd__nand2_2
+Used module:     \sky130_fd_sc_hd__o2111ai_1
+Used module:     \sky130_fd_sc_hd__or2_1
+Used module:     \sky130_fd_sc_hd__a21oi_2
+Used module:     \sky130_fd_sc_hd__o211ai_2
+Used module:     \sky130_fd_sc_hd__and4b_1
+Used module:     \sky130_fd_sc_hd__xor2_2
+Used module:     \sky130_fd_sc_hd__a31o_2
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__mux2_8
+Used module:     \sky130_fd_sc_hd__nand2b_2
+Used module:     \sky130_fd_sc_hd__or4bb_1
+Used module:     \sky130_fd_sc_hd__nand4b_2
+
+15.2. Analyzing design hierarchy..
+Top module:  \alu16_top
+Used module:     \sky130_fd_sc_hd__decap_3
+Used module:     \sky130_fd_sc_hd__decap_4
+Used module:     \sky130_fd_sc_hd__decap_8
+Used module:     \sky130_fd_sc_hd__decap_6
+Used module:     \sky130_fd_sc_hd__diode_2
+Used module:     \sky130_fd_sc_hd__inv_6
+Used module:     \sky130_fd_sc_hd__inv_4
+Used module:     \sky130_fd_sc_hd__bufinv_16
+Used module:     \sky130_fd_sc_hd__clkbuf_16
+Used module:     \sky130_fd_sc_hd__buf_2
+Used module:     \sky130_fd_sc_hd__buf_12
+Used module:     \sky130_fd_sc_hd__clkbuf_1
+Used module:     \sky130_fd_sc_hd__dlclkp_1
+Used module:     \sky130_fd_sc_hd__dfrtp_2
+Used module:     \sky130_fd_sc_hd__dfrtp_4
+Used module:     \sky130_fd_sc_hd__dfrtp_1
+Used module:     \sky130_fd_sc_hd__or3b_1
+Used module:     \sky130_fd_sc_hd__mux2_1
+Used module:     \sky130_fd_sc_hd__a22o_1
+Used module:     \sky130_fd_sc_hd__a32o_1
+Used module:     \sky130_fd_sc_hd__or3_1
+Used module:     \sky130_fd_sc_hd__a211oi_1
+Used module:     \sky130_fd_sc_hd__nor3_1
+Used module:     \sky130_fd_sc_hd__or4_1
+Used module:     \sky130_fd_sc_hd__or4b_1
+Used module:     \sky130_fd_sc_hd__o22a_1
+Used module:     \sky130_fd_sc_hd__a21o_1
+Used module:     \sky130_fd_sc_hd__a211o_1
+Used module:     \sky130_fd_sc_hd__o211a_1
+Used module:     \sky130_fd_sc_hd__a2bb2o_1
+Used module:     \sky130_fd_sc_hd__o21a_1
+Used module:     \sky130_fd_sc_hd__nor2_1
+Used module:     \sky130_fd_sc_hd__and3_1
+Used module:     \sky130_fd_sc_hd__mux4_1
+Used module:     \sky130_fd_sc_hd__a31o_1
+Used module:     \sky130_fd_sc_hd__a22oi_1
+Used module:     \sky130_fd_sc_hd__nand3_1
+Used module:     \sky130_fd_sc_hd__o32a_1
+Used module:     \sky130_fd_sc_hd__a221o_1
+Used module:     \sky130_fd_sc_hd__xor2_1
+Used module:     \sky130_fd_sc_hd__nand2_1
+Used module:     \sky130_fd_sc_hd__o211ai_1
+Used module:     \sky130_fd_sc_hd__xnor2_1
+Used module:     \sky130_fd_sc_hd__a21bo_1
+Used module:     \sky130_fd_sc_hd__inv_2
+Used module:     \sky130_fd_sc_hd__nor4_1
+Used module:     \sky130_fd_sc_hd__a311o_1
+Used module:     \sky130_fd_sc_hd__o21ba_1
+Used module:     \sky130_fd_sc_hd__and2b_1
+Used module:     \sky130_fd_sc_hd__and2_2
+Used module:     \sky130_fd_sc_hd__a21oi_1
+Used module:     \sky130_fd_sc_hd__o2bb2a_1
+Used module:     \sky130_fd_sc_hd__and2_1
+Used module:     \sky130_fd_sc_hd__o21ai_1
+Used module:     \sky130_fd_sc_hd__a2111o_1
+Used module:     \sky130_fd_sc_hd__o2111a_1
+Used module:     \sky130_fd_sc_hd__and3b_1
+Used module:     \sky130_fd_sc_hd__nor2_2
+Used module:     \sky130_fd_sc_hd__mux4_2
+Used module:     \sky130_fd_sc_hd__o22ai_4
+Used module:     \sky130_fd_sc_hd__o22ai_2
+Used module:     \sky130_fd_sc_hd__nor2_4
+Used module:     \sky130_fd_sc_hd__o21a_4
+Used module:     \sky130_fd_sc_hd__a31oi_2
+Used module:     \sky130_fd_sc_hd__a2111oi_1
+Used module:     \sky130_fd_sc_hd__a21o_4
+Used module:     \sky130_fd_sc_hd__a21oi_4
+Used module:     \sky130_fd_sc_hd__or3b_2
+Used module:     \sky130_fd_sc_hd__or3b_4
+Used module:     \sky130_fd_sc_hd__or2_2
+Used module:     \sky130_fd_sc_hd__and2_4
+Used module:     \sky130_fd_sc_hd__or2_4
+Used module:     \sky130_fd_sc_hd__nand2_2
+Used module:     \sky130_fd_sc_hd__o2111ai_1
+Used module:     \sky130_fd_sc_hd__or2_1
+Used module:     \sky130_fd_sc_hd__a21oi_2
+Used module:     \sky130_fd_sc_hd__o211ai_2
+Used module:     \sky130_fd_sc_hd__and4b_1
+Used module:     \sky130_fd_sc_hd__xor2_2
+Used module:     \sky130_fd_sc_hd__a31o_2
+Used module:     \sky130_fd_sc_hd__nand2b_1
+Used module:     \sky130_fd_sc_hd__mux2_8
+Used module:     \sky130_fd_sc_hd__nand2b_2
+Used module:     \sky130_fd_sc_hd__or4bb_1
+Used module:     \sky130_fd_sc_hd__nand4b_2
+Removing unused module `\sky130_fd_sc_hd__xor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xor2_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_2'.
+Removing unused module `\sky130_fd_sc_hd__xnor3_1'.
+Removing unused module `\sky130_fd_sc_hd__xnor2_4'.
+Removing unused module `\sky130_fd_sc_hd__xnor2_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sedfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfstp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__sdfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__probec_p_8'.
+Removing unused module `\sky130_fd_sc_hd__probe_p_8'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__or4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__or4b_4'.
+Removing unused module `\sky130_fd_sc_hd__or4b_2'.
+Removing unused module `\sky130_fd_sc_hd__or4_4'.
+Removing unused module `\sky130_fd_sc_hd__or4_2'.
+Removing unused module `\sky130_fd_sc_hd__or3_4'.
+Removing unused module `\sky130_fd_sc_hd__or3_2'.
+Removing unused module `\sky130_fd_sc_hd__or2b_4'.
+Removing unused module `\sky130_fd_sc_hd__or2b_2'.
+Removing unused module `\sky130_fd_sc_hd__or2b_1'.
+Removing unused module `\sky130_fd_sc_hd__or2_0'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o41ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o41a_4'.
+Removing unused module `\sky130_fd_sc_hd__o41a_2'.
+Removing unused module `\sky130_fd_sc_hd__o41a_1'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o32ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o32a_4'.
+Removing unused module `\sky130_fd_sc_hd__o32a_2'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o31ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o31a_4'.
+Removing unused module `\sky130_fd_sc_hd__o31a_2'.
+Removing unused module `\sky130_fd_sc_hd__o31a_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o311ai_0'.
+Removing unused module `\sky130_fd_sc_hd__o311a_4'.
+Removing unused module `\sky130_fd_sc_hd__o311a_2'.
+Removing unused module `\sky130_fd_sc_hd__o311a_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2bb2a_2'.
+Removing unused module `\sky130_fd_sc_hd__o22ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o22a_4'.
+Removing unused module `\sky130_fd_sc_hd__o22a_2'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o221ai_1'.
+Removing unused module `\sky130_fd_sc_hd__o221a_4'.
+Removing unused module `\sky130_fd_sc_hd__o221a_2'.
+Removing unused module `\sky130_fd_sc_hd__o221a_1'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21bai_1'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ba_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o21ai_0'.
+Removing unused module `\sky130_fd_sc_hd__o21a_2'.
+Removing unused module `\sky130_fd_sc_hd__o211ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o211a_4'.
+Removing unused module `\sky130_fd_sc_hd__o211a_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111ai_2'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_4'.
+Removing unused module `\sky130_fd_sc_hd__o2111a_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor4b_1'.
+Removing unused module `\sky130_fd_sc_hd__nor4_4'.
+Removing unused module `\sky130_fd_sc_hd__nor4_2'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor3b_1'.
+Removing unused module `\sky130_fd_sc_hd__nor3_4'.
+Removing unused module `\sky130_fd_sc_hd__nor3_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_2'.
+Removing unused module `\sky130_fd_sc_hd__nor2b_1'.
+Removing unused module `\sky130_fd_sc_hd__nor2_8'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4b_1'.
+Removing unused module `\sky130_fd_sc_hd__nand4_4'.
+Removing unused module `\sky130_fd_sc_hd__nand4_2'.
+Removing unused module `\sky130_fd_sc_hd__nand4_1'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_2'.
+Removing unused module `\sky130_fd_sc_hd__nand3b_1'.
+Removing unused module `\sky130_fd_sc_hd__nand3_4'.
+Removing unused module `\sky130_fd_sc_hd__nand3_2'.
+Removing unused module `\sky130_fd_sc_hd__nand2b_4'.
+Removing unused module `\sky130_fd_sc_hd__nand2_8'.
+Removing unused module `\sky130_fd_sc_hd__nand2_4'.
+Removing unused module `\sky130_fd_sc_hd__mux4_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_2'.
+Removing unused module `\sky130_fd_sc_hd__mux2i_1'.
+Removing unused module `\sky130_fd_sc_hd__mux2_4'.
+Removing unused module `\sky130_fd_sc_hd__mux2_2'.
+Removing unused module `\sky130_fd_sc_hd__maj3_4'.
+Removing unused module `\sky130_fd_sc_hd__maj3_2'.
+Removing unused module `\sky130_fd_sc_hd__maj3_1'.
+Removing unused module `\sky130_fd_sc_hd__macro_sparecell'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrckapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_isobufsrc_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputisolatch_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso1n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0p_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_inputiso0n_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_6'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_3'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_decapkapwr_12'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_8'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_4'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_2'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_16'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_1'.
+Removing unused module `\sky130_fd_sc_hd__lpflow_bleeder_1'.
+Removing unused module `\sky130_fd_sc_hd__inv_8'.
+Removing unused module `\sky130_fd_sc_hd__inv_16'.
+Removing unused module `\sky130_fd_sc_hd__inv_12'.
+Removing unused module `\sky130_fd_sc_hd__inv_1'.
+Removing unused module `\sky130_fd_sc_hd__ha_4'.
+Removing unused module `\sky130_fd_sc_hd__ha_2'.
+Removing unused module `\sky130_fd_sc_hd__ha_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcon_1'.
+Removing unused module `\sky130_fd_sc_hd__fahcin_1'.
+Removing unused module `\sky130_fd_sc_hd__fah_1'.
+Removing unused module `\sky130_fd_sc_hd__fa_4'.
+Removing unused module `\sky130_fd_sc_hd__fa_2'.
+Removing unused module `\sky130_fd_sc_hd__fa_1'.
+Removing unused module `\sky130_fd_sc_hd__einvp_8'.
+Removing unused module `\sky130_fd_sc_hd__einvp_4'.
+Removing unused module `\sky130_fd_sc_hd__einvp_2'.
+Removing unused module `\sky130_fd_sc_hd__einvp_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_8'.
+Removing unused module `\sky130_fd_sc_hd__einvn_4'.
+Removing unused module `\sky130_fd_sc_hd__einvn_2'.
+Removing unused module `\sky130_fd_sc_hd__einvn_1'.
+Removing unused module `\sky130_fd_sc_hd__einvn_0'.
+Removing unused module `\sky130_fd_sc_hd__edfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__edfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_8'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_4'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_2'.
+Removing unused module `\sky130_fd_sc_hd__ebufn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s6s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s4s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlymetal6s2s_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd3_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd2_1'.
+Removing unused module `\sky130_fd_sc_hd__dlygate4sd1_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlxbn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_4'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dlrbn_1'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxtp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfxbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_4'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfstp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfsbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrtn_1'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_2'.
+Removing unused module `\sky130_fd_sc_hd__dfrbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbp_1'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_2'.
+Removing unused module `\sky130_fd_sc_hd__dfbbn_1'.
+Removing unused module `\sky130_fd_sc_hd__decap_12'.
+Removing unused module `\sky130_fd_sc_hd__conb_1'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinvlp_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_8'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_4'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_2'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_16'.
+Removing unused module `\sky130_fd_sc_hd__clkinv_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s50_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s50_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s25_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s18_1'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_2'.
+Removing unused module `\sky130_fd_sc_hd__clkdlybuf4s15_1'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_4'.
+Removing unused module `\sky130_fd_sc_hd__clkbuf_2'.
+Removing unused module `\sky130_fd_sc_hd__bufinv_8'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_8'.
+Removing unused module `\sky130_fd_sc_hd__bufbuf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_8'.
+Removing unused module `\sky130_fd_sc_hd__buf_6'.
+Removing unused module `\sky130_fd_sc_hd__buf_4'.
+Removing unused module `\sky130_fd_sc_hd__buf_16'.
+Removing unused module `\sky130_fd_sc_hd__buf_1'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_4'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_2'.
+Removing unused module `\sky130_fd_sc_hd__and4bb_1'.
+Removing unused module `\sky130_fd_sc_hd__and4b_4'.
+Removing unused module `\sky130_fd_sc_hd__and4b_2'.
+Removing unused module `\sky130_fd_sc_hd__and4_4'.
+Removing unused module `\sky130_fd_sc_hd__and4_2'.
+Removing unused module `\sky130_fd_sc_hd__and4_1'.
+Removing unused module `\sky130_fd_sc_hd__and3b_4'.
+Removing unused module `\sky130_fd_sc_hd__and3b_2'.
+Removing unused module `\sky130_fd_sc_hd__and3_4'.
+Removing unused module `\sky130_fd_sc_hd__and3_2'.
+Removing unused module `\sky130_fd_sc_hd__and2b_4'.
+Removing unused module `\sky130_fd_sc_hd__and2b_2'.
+Removing unused module `\sky130_fd_sc_hd__and2_0'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a41oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a41o_4'.
+Removing unused module `\sky130_fd_sc_hd__a41o_2'.
+Removing unused module `\sky130_fd_sc_hd__a41o_1'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a32oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a32o_4'.
+Removing unused module `\sky130_fd_sc_hd__a32o_2'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a31oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a31o_4'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a311oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a311o_4'.
+Removing unused module `\sky130_fd_sc_hd__a311o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2bb2o_2'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a22oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a22o_4'.
+Removing unused module `\sky130_fd_sc_hd__a22o_2'.
+Removing unused module `\sky130_fd_sc_hd__a222oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a221oi_1'.
+Removing unused module `\sky130_fd_sc_hd__a221o_4'.
+Removing unused module `\sky130_fd_sc_hd__a221o_2'.
+Removing unused module `\sky130_fd_sc_hd__a21o_2'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_4'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_2'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_1'.
+Removing unused module `\sky130_fd_sc_hd__a21boi_0'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_4'.
+Removing unused module `\sky130_fd_sc_hd__a21bo_2'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a211oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a211o_4'.
+Removing unused module `\sky130_fd_sc_hd__a211o_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_2'.
+Removing unused module `\sky130_fd_sc_hd__a2111oi_0'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_4'.
+Removing unused module `\sky130_fd_sc_hd__a2111o_2'.
+Removed 338 unused modules.
+
+16. Executing PROC pass (convert processes to netlists).
+
+16.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+16.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+16.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+16.4. Executing PROC_INIT pass (extract init attributes).
+
+16.5. Executing PROC_ARST pass (detect async resets in processes).
+
+16.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+16.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+16.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+16.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+16.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+16.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+16.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu16_top.
+Optimizing module sky130_fd_sc_hd__o211a_1.
+Optimizing module sky130_fd_sc_hd__or4_1.
+Optimizing module sky130_fd_sc_hd__nand3_1.
+Optimizing module sky130_fd_sc_hd__o2bb2a_1.
+Optimizing module sky130_fd_sc_hd__nand2b_2.
+Optimizing module sky130_fd_sc_hd__and4b_1.
+Optimizing module sky130_fd_sc_hd__nand2b_1.
+Optimizing module sky130_fd_sc_hd__o2111ai_1.
+Optimizing module sky130_fd_sc_hd__o22ai_4.
+Optimizing module sky130_fd_sc_hd__nand2_2.
+Optimizing module sky130_fd_sc_hd__diode_2.
+Optimizing module sky130_fd_sc_hd__and3b_1.
+Optimizing module sky130_fd_sc_hd__inv_6.
+Optimizing module sky130_fd_sc_hd__inv_4.
+Optimizing module sky130_fd_sc_hd__and3_1.
+Optimizing module sky130_fd_sc_hd__inv_2.
+Optimizing module sky130_fd_sc_hd__nand2_1.
+Optimizing module sky130_fd_sc_hd__and2b_1.
+Optimizing module sky130_fd_sc_hd__and2_4.
+Optimizing module sky130_fd_sc_hd__and2_2.
+Optimizing module sky130_fd_sc_hd__and2_1.
+Optimizing module sky130_fd_sc_hd__o22ai_2.
+Optimizing module sky130_fd_sc_hd__mux4_2.
+Optimizing module sky130_fd_sc_hd__mux4_1.
+Optimizing module sky130_fd_sc_hd__o2111a_1.
+Optimizing module sky130_fd_sc_hd__or3b_4.
+Optimizing module sky130_fd_sc_hd__or3b_2.
+Optimizing module sky130_fd_sc_hd__dfrtp_4.
+Optimizing module sky130_fd_sc_hd__dfrtp_2.
+Optimizing module sky130_fd_sc_hd__dfrtp_1.
+Optimizing module sky130_fd_sc_hd__mux2_8.
+Optimizing module sky130_fd_sc_hd__or3b_1.
+Optimizing module sky130_fd_sc_hd__o22a_1.
+Optimizing module sky130_fd_sc_hd__a32o_1.
+Optimizing module sky130_fd_sc_hd__mux2_1.
+Optimizing module sky130_fd_sc_hd__a31oi_2.
+Optimizing module sky130_fd_sc_hd__o32a_1.
+Optimizing module sky130_fd_sc_hd__xnor2_1.
+Optimizing module sky130_fd_sc_hd__a31o_2.
+Optimizing module sky130_fd_sc_hd__a31o_1.
+Optimizing module sky130_fd_sc_hd__decap_8.
+Optimizing module sky130_fd_sc_hd__decap_6.
+Optimizing module sky130_fd_sc_hd__decap_4.
+Optimizing module sky130_fd_sc_hd__decap_3.
+Optimizing module sky130_fd_sc_hd__a311o_1.
+Optimizing module sky130_fd_sc_hd__or3_1.
+Optimizing module sky130_fd_sc_hd__nor4_1.
+Optimizing module sky130_fd_sc_hd__xor2_2.
+Optimizing module sky130_fd_sc_hd__a2bb2o_1.
+Optimizing module sky130_fd_sc_hd__or2_4.
+Optimizing module sky130_fd_sc_hd__or2_2.
+Optimizing module sky130_fd_sc_hd__a22oi_1.
+Optimizing module sky130_fd_sc_hd__nor3_1.
+Optimizing module sky130_fd_sc_hd__or2_1.
+Optimizing module sky130_fd_sc_hd__a22o_1.
+Optimizing module sky130_fd_sc_hd__xor2_1.
+Optimizing module sky130_fd_sc_hd__o21ba_1.
+Optimizing module sky130_fd_sc_hd__nor2_4.
+Optimizing module sky130_fd_sc_hd__nor2_2.
+Optimizing module sky130_fd_sc_hd__nor2_1.
+Optimizing module sky130_fd_sc_hd__a221o_1.
+Optimizing module sky130_fd_sc_hd__a21oi_4.
+Optimizing module sky130_fd_sc_hd__a21oi_2.
+Optimizing module sky130_fd_sc_hd__a21oi_1.
+Optimizing module sky130_fd_sc_hd__a21o_4.
+Optimizing module sky130_fd_sc_hd__or4bb_1.
+Optimizing module sky130_fd_sc_hd__a21o_1.
+Optimizing module sky130_fd_sc_hd__o21ai_1.
+Optimizing module sky130_fd_sc_hd__o21a_4.
+Optimizing module sky130_fd_sc_hd__clkbuf_16.
+Optimizing module sky130_fd_sc_hd__clkbuf_1.
+Optimizing module sky130_fd_sc_hd__nand4b_2.
+Optimizing module sky130_fd_sc_hd__a21bo_1.
+Optimizing module sky130_fd_sc_hd__bufinv_16.
+Optimizing module sky130_fd_sc_hd__a211oi_1.
+Optimizing module sky130_fd_sc_hd__o21a_1.
+Optimizing module sky130_fd_sc_hd__or4b_1.
+Optimizing module sky130_fd_sc_hd__a211o_1.
+Optimizing module sky130_fd_sc_hd__o211ai_2.
+Optimizing module sky130_fd_sc_hd__o211ai_1.
+Optimizing module sky130_fd_sc_hd__a2111oi_1.
+Optimizing module sky130_fd_sc_hd__buf_2.
+Optimizing module sky130_fd_sc_hd__dlclkp_1.
+Optimizing module sky130_fd_sc_hd__buf_12.
+Optimizing module sky130_fd_sc_hd__a2111o_1.
+
+17. Executing FLATTEN pass (flatten design).
+Deleting now unused module sky130_fd_sc_hd__o211a_1.
+Deleting now unused module sky130_fd_sc_hd__or4_1.
+Deleting now unused module sky130_fd_sc_hd__nand3_1.
+Deleting now unused module sky130_fd_sc_hd__o2bb2a_1.
+Deleting now unused module sky130_fd_sc_hd__nand2b_2.
+Deleting now unused module sky130_fd_sc_hd__and4b_1.
+Deleting now unused module sky130_fd_sc_hd__nand2b_1.
+Deleting now unused module sky130_fd_sc_hd__o2111ai_1.
+Deleting now unused module sky130_fd_sc_hd__o22ai_4.
+Deleting now unused module sky130_fd_sc_hd__nand2_2.
+Deleting now unused module sky130_fd_sc_hd__diode_2.
+Deleting now unused module sky130_fd_sc_hd__and3b_1.
+Deleting now unused module sky130_fd_sc_hd__inv_6.
+Deleting now unused module sky130_fd_sc_hd__inv_4.
+Deleting now unused module sky130_fd_sc_hd__and3_1.
+Deleting now unused module sky130_fd_sc_hd__inv_2.
+Deleting now unused module sky130_fd_sc_hd__nand2_1.
+Deleting now unused module sky130_fd_sc_hd__and2b_1.
+Deleting now unused module sky130_fd_sc_hd__and2_4.
+Deleting now unused module sky130_fd_sc_hd__and2_2.
+Deleting now unused module sky130_fd_sc_hd__and2_1.
+Deleting now unused module sky130_fd_sc_hd__o22ai_2.
+Deleting now unused module sky130_fd_sc_hd__mux4_2.
+Deleting now unused module sky130_fd_sc_hd__mux4_1.
+Deleting now unused module sky130_fd_sc_hd__o2111a_1.
+Deleting now unused module sky130_fd_sc_hd__or3b_4.
+Deleting now unused module sky130_fd_sc_hd__or3b_2.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_4.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_2.
+Deleting now unused module sky130_fd_sc_hd__dfrtp_1.
+Deleting now unused module sky130_fd_sc_hd__mux2_8.
+Deleting now unused module sky130_fd_sc_hd__or3b_1.
+Deleting now unused module sky130_fd_sc_hd__o22a_1.
+Deleting now unused module sky130_fd_sc_hd__a32o_1.
+Deleting now unused module sky130_fd_sc_hd__mux2_1.
+Deleting now unused module sky130_fd_sc_hd__a31oi_2.
+Deleting now unused module sky130_fd_sc_hd__o32a_1.
+Deleting now unused module sky130_fd_sc_hd__xnor2_1.
+Deleting now unused module sky130_fd_sc_hd__a31o_2.
+Deleting now unused module sky130_fd_sc_hd__a31o_1.
+Deleting now unused module sky130_fd_sc_hd__decap_8.
+Deleting now unused module sky130_fd_sc_hd__decap_6.
+Deleting now unused module sky130_fd_sc_hd__decap_4.
+Deleting now unused module sky130_fd_sc_hd__decap_3.
+Deleting now unused module sky130_fd_sc_hd__a311o_1.
+Deleting now unused module sky130_fd_sc_hd__or3_1.
+Deleting now unused module sky130_fd_sc_hd__nor4_1.
+Deleting now unused module sky130_fd_sc_hd__xor2_2.
+Deleting now unused module sky130_fd_sc_hd__a2bb2o_1.
+Deleting now unused module sky130_fd_sc_hd__or2_4.
+Deleting now unused module sky130_fd_sc_hd__or2_2.
+Deleting now unused module sky130_fd_sc_hd__a22oi_1.
+Deleting now unused module sky130_fd_sc_hd__nor3_1.
+Deleting now unused module sky130_fd_sc_hd__or2_1.
+Deleting now unused module sky130_fd_sc_hd__a22o_1.
+Deleting now unused module sky130_fd_sc_hd__xor2_1.
+Deleting now unused module sky130_fd_sc_hd__o21ba_1.
+Deleting now unused module sky130_fd_sc_hd__nor2_4.
+Deleting now unused module sky130_fd_sc_hd__nor2_2.
+Deleting now unused module sky130_fd_sc_hd__nor2_1.
+Deleting now unused module sky130_fd_sc_hd__a221o_1.
+Deleting now unused module sky130_fd_sc_hd__a21oi_4.
+Deleting now unused module sky130_fd_sc_hd__a21oi_2.
+Deleting now unused module sky130_fd_sc_hd__a21oi_1.
+Deleting now unused module sky130_fd_sc_hd__a21o_4.
+Deleting now unused module sky130_fd_sc_hd__or4bb_1.
+Deleting now unused module sky130_fd_sc_hd__a21o_1.
+Deleting now unused module sky130_fd_sc_hd__o21ai_1.
+Deleting now unused module sky130_fd_sc_hd__o21a_4.
+Deleting now unused module sky130_fd_sc_hd__clkbuf_16.
+Deleting now unused module sky130_fd_sc_hd__clkbuf_1.
+Deleting now unused module sky130_fd_sc_hd__nand4b_2.
+Deleting now unused module sky130_fd_sc_hd__a21bo_1.
+Deleting now unused module sky130_fd_sc_hd__bufinv_16.
+Deleting now unused module sky130_fd_sc_hd__a211oi_1.
+Deleting now unused module sky130_fd_sc_hd__o21a_1.
+Deleting now unused module sky130_fd_sc_hd__or4b_1.
+Deleting now unused module sky130_fd_sc_hd__a211o_1.
+Deleting now unused module sky130_fd_sc_hd__o211ai_2.
+Deleting now unused module sky130_fd_sc_hd__o211ai_1.
+Deleting now unused module sky130_fd_sc_hd__a2111oi_1.
+Deleting now unused module sky130_fd_sc_hd__buf_2.
+Deleting now unused module sky130_fd_sc_hd__dlclkp_1.
+Deleting now unused module sky130_fd_sc_hd__buf_12.
+Deleting now unused module sky130_fd_sc_hd__a2111o_1.
+<suppressed ~989 debug messages>
+
+18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu16_top..
+Removed 891 unused cells and 943 unused wires.
+<suppressed ~950 debug messages>
+
+19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu16_top'.
+<suppressed ~1584 debug messages>
+Removed a total of 528 cells.
+
+20. Executing ASYNC2SYNC pass.
+Replacing alu16_top.$flatten\_826_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_816_.A, Q=\_826_.IQ
+Replacing alu16_top.$flatten\_827_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_811_.A, Q=\_827_.IQ
+Replacing alu16_top.$flatten\_828_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_811_.B, Q=\_828_.IQ
+Replacing alu16_top.$flatten\_829_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_812_.A, Q=\_829_.IQ
+Replacing alu16_top.$flatten\_830_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_811_.C, Q=\_830_.IQ
+Replacing alu16_top.$flatten\_831_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_831_.D, Q=\_831_.IQ
+Replacing alu16_top.$flatten\_832_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_812_.C, Q=\_832_.IQ
+Replacing alu16_top.$flatten\_833_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_813_.A, Q=\_833_.IQ
+Replacing alu16_top.$flatten\_834_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_813_.B, Q=\_834_.IQ
+Replacing alu16_top.$flatten\_835_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_814_.A, Q=\_835_.IQ
+Replacing alu16_top.$flatten\_836_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_836_.D, Q=\_836_.IQ
+Replacing alu16_top.$flatten\_837_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_815_.A, Q=\_837_.IQ
+Replacing alu16_top.$flatten\_838_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_814_.C, Q=\_838_.IQ
+Replacing alu16_top.$flatten\_839_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_815_.B, Q=\_839_.IQ
+Replacing alu16_top.$flatten\_840_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_815_.C, Q=\_840_.IQ
+Replacing alu16_top.$flatten\_841_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_841_.D, Q=\_841_.IQ
+Replacing alu16_top.$flatten\_842_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_842_.D, Q=\_842_.IQ
+Replacing alu16_top.$flatten\_843_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_816_.B, Q=\_843_.IQ
+Replacing alu16_top.$flatten\_844_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\_844_.D, Q=\_844_.IQ
+Replacing alu16_top.$flatten\_845_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [0], Q=\_845_.IQ
+Replacing alu16_top.$flatten\_846_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [1], Q=\_846_.IQ
+Replacing alu16_top.$flatten\_847_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [2], Q=\_847_.IQ
+Replacing alu16_top.$flatten\_848_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [3], Q=\_848_.IQ
+Replacing alu16_top.$flatten\_849_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [4], Q=\_849_.IQ
+Replacing alu16_top.$flatten\_850_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [5], Q=\_850_.IQ
+Replacing alu16_top.$flatten\_851_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [6], Q=\_851_.IQ
+Replacing alu16_top.$flatten\_852_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [7], Q=\_852_.IQ
+Replacing alu16_top.$flatten\_853_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [8], Q=\_853_.IQ
+Replacing alu16_top.$flatten\_854_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [9], Q=\_854_.IQ
+Replacing alu16_top.$flatten\_855_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [10], Q=\_855_.IQ
+Replacing alu16_top.$flatten\_856_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [11], Q=\_856_.IQ
+Replacing alu16_top.$flatten\_857_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [12], Q=\_857_.IQ
+Replacing alu16_top.$flatten\_858_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [13], Q=\_858_.IQ
+Replacing alu16_top.$flatten\_859_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [14], Q=\_859_.IQ
+Replacing alu16_top.$flatten\_860_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\a [15], Q=\_860_.IQ
+Replacing alu16_top.$flatten\_861_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\b [0], Q=\_861_.IQ
+Replacing alu16_top.$flatten\_862_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\b [1], Q=\_862_.IQ
+Replacing alu16_top.$flatten\_863_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\b [2], Q=\_863_.IQ
+Replacing alu16_top.$flatten\_864_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\b [3], Q=\_864_.IQ
+Replacing alu16_top.$flatten\_865_.$auto$liberty.cc:243:create_ff$1623 ($_DFF_PN0_): ARST=\rst_n, D=\b [4], Q=\_865_.IQ
+Replacing alu16_top.$flatten\_866_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [5], Q=\_866_.IQ
+Replacing alu16_top.$flatten\_867_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [6], Q=\_867_.IQ
+Replacing alu16_top.$flatten\_868_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [7], Q=\_868_.IQ
+Replacing alu16_top.$flatten\_869_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [8], Q=\_869_.IQ
+Replacing alu16_top.$flatten\_870_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [9], Q=\_870_.IQ
+Replacing alu16_top.$flatten\_871_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [10], Q=\_871_.IQ
+Replacing alu16_top.$flatten\_872_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [11], Q=\_872_.IQ
+Replacing alu16_top.$flatten\_873_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [12], Q=\_873_.IQ
+Replacing alu16_top.$flatten\_874_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [13], Q=\_874_.IQ
+Replacing alu16_top.$flatten\_875_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [14], Q=\_875_.IQ
+Replacing alu16_top.$flatten\_876_.$auto$liberty.cc:243:create_ff$1619 ($_DFF_PN0_): ARST=\rst_n, D=\b [15], Q=\_876_.IQ
+Replacing alu16_top.$flatten\_877_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\op [0], Q=\_877_.IQ
+Replacing alu16_top.$flatten\_878_.$auto$liberty.cc:243:create_ff$1627 ($_DFF_PN0_): ARST=\rst_n, D=\op [1], Q=\_878_.IQ
+Replacing alu16_top.$flatten\_879_.$auto$liberty.cc:243:create_ff$1623 ($_DFF_PN0_): ARST=\rst_n, D=\op [2], Q=\_879_.IQ
+Replacing alu16_top.$flatten\_880_.$auto$liberty.cc:243:create_ff$1623 ($_DFF_PN0_): ARST=\rst_n, D=\op [3], Q=\_880_.IQ
+
+21. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: a_gold (\a_gold), a_gate (\a_gate) -> a
+Presumably equivalent wires: b_gold (\b_gold), b_gate (\b_gate) -> b
+Presumably equivalent wires: c_c_gold (\c_c_gold), c_c_gate (\_842_.D_gate) -> c_c
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: en_gold (\en_gold), en_gate (\en_gate) -> en
+Presumably equivalent wires: flag_c_gold (\flag_c_gold), flag_c_gate (\_842_.IQ_gate) -> flag_c
+Presumably equivalent wires: flag_n_gold (\flag_n_gold), flag_n_gate (\_843_.IQ_gate) -> flag_n
+Presumably equivalent wires: flag_v_gold (\flag_v_gold), flag_v_gate (\_844_.IQ_gate) -> flag_v
+Presumably equivalent wires: flag_z_gold (\flag_z_gold), flag_z_gate (\_841_.IQ_gate) -> flag_z
+Presumably equivalent wires: gclk_gold (\gclk_gold), gclk_gate (\_826_.CLK_gate) -> gclk
+Presumably equivalent wires: op_gold (\op_gold), op_gate (\op_gate) -> op
+Presumably equivalent wires: rst_n_gold (\rst_n_gold), rst_n_gate (\rst_n_gate) -> rst_n
+Presumably equivalent wires: u_clock_gate.u_icg.CLK_gold (\clk_gold), u_clock_gate.u_icg.CLK_gate (\clk_gate) -> u_clock_gate.u_icg.CLK
+Presumably equivalent wires: u_clock_gate.u_icg.GATE_gold (\en_gold), u_clock_gate.u_icg.GATE_gate (\en_gate) -> u_clock_gate.u_icg.GATE
+Presumably equivalent wires: u_clock_gate.u_icg.GCLK_gold (\gclk_gold), u_clock_gate.u_icg.GCLK_gate (\_826_.CLK_gate) -> u_clock_gate.u_icg.GCLK
+Presumably equivalent wires: u_core.v_gold (\u_core.v_gold), u_core.v_gate (\_844_.D_gate) -> u_core.v
+Presumably equivalent wires: y_gold (\y_gold), y_gate ({ \_843_.IQ_gate \_840_.IQ_gate \_839_.IQ_gate \_838_.IQ_gate \_837_.IQ_gate \_836_.IQ_gate \_835_.IQ_gate \_834_.IQ_gate \_833_.IQ_gate \_832_.IQ_gate \_831_.IQ_gate \_830_.IQ_gate \_829_.IQ_gate \_828_.IQ_gate \_827_.IQ_gate \_826_.IQ_gate }) -> y
+Changing input CLK of cell $procdff$134_gold ($sdff): \gclk_gold -> \gclk
+Changing input CLK of cell $procdff$129_gold ($sdff): \gclk_gold -> \gclk
+Changing input CLK of cell $procdff$124_gold ($sdff): \gclk_gold -> \gclk
+Changing input D of cell $procdff$119_gold ($sdff): \u_core.v_gold -> \u_core.v
+Changing input CLK of cell $procdff$119_gold ($sdff): \gclk_gold -> \gclk
+Changing input CLK of cell $procdff$114_gold ($sdff): \gclk_gold -> \gclk
+Changing input D of cell $procdff$109_gold ($sdff): \c_c_gold -> \c_c
+Changing input CLK of cell $procdff$109_gold ($sdff): \gclk_gold -> \gclk
+Changing input CLK of cell $procdff$104_gold ($sdff): \gclk_gold -> \gclk
+Changing input CLK of cell $procdff$99_gold ($sdff): \gclk_gold -> \gclk
+Presumably equivalent cells: u_clock_gate.u_icg_gold u_clock_gate.u_icg_gate ($scopeinfo) -> u_clock_gate.u_icg
+
+22. Executing HIERARCHY pass (managing design hierarchy).
+
+22.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+22.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+23. Executing EQUIV_STRUCT pass.
+Running equiv_struct on module equiv:
+  Starting iteration 1.
+    Fwd merging 2 $equiv cells (from group of 2) using strategy deduplicate:
+      Merging cells $auto$equiv_make.cc:294:find_same_wires$5664 and $auto$equiv_make.cc:294:find_same_wires$5661.
+    Fwd merging 2 $and cells (from group of 2) using strategy gold-gate-pairs:
+      Merging cells $flatten\u_clock_gate.\u_icg.$and$lec/sky130_icg_bb.v:3$36_gold and $flatten\u_clock_gate.u_icg.$and$lec/sky130_icg_bb.v:3$4556_gate.
+    Fwd merging 990 $scopeinfo cells (from group of 991) using strategy deduplicate:
+      Merging cells u_clock_gate_gold and u_core_gold.
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input11_A_gate.
+      Merging cells ANTENNA_input12_A_gate and ANTENNA_input13_A_gate.
+      Merging cells ANTENNA_input14_A_gate and ANTENNA_input15_A_gate.
+      Merging cells ANTENNA_input16_A_gate and ANTENNA_input17_A_gate.
+      Merging cells ANTENNA_input18_A_gate and ANTENNA_input19_A_gate.
+      Merging cells ANTENNA_input1_A_gate and ANTENNA_input20_A_gate.
+      Merging cells ANTENNA_input21_A_gate and ANTENNA_input22_A_gate.
+      Merging cells ANTENNA_input23_A_gate and ANTENNA_input24_A_gate.
+      Merging cells ANTENNA_input25_A_gate and ANTENNA_input26_A_gate.
+      Merging cells ANTENNA_input27_A_gate and ANTENNA_input28_A_gate.
+      Merging cells ANTENNA_input29_A_gate and ANTENNA_input2_A_gate.
+      Merging cells ANTENNA_input30_A_gate and ANTENNA_input31_A_gate.
+      Merging cells ANTENNA_input32_A_gate and ANTENNA_input33_A_gate.
+      Merging cells ANTENNA_input34_A_gate and ANTENNA_input35_A_gate.
+      Merging cells ANTENNA_input36_A_gate and ANTENNA_input37_A_gate.
+      Merging cells ANTENNA_input38_A_gate and ANTENNA_input3_A_gate.
+      Merging cells ANTENNA_input4_A_gate and ANTENNA_input5_A_gate.
+      Merging cells ANTENNA_input6_A_gate and ANTENNA_input7_A_gate.
+      Merging cells ANTENNA_input8_A_gate and ANTENNA_input9_A_gate.
+      Merging cells ANTENNA_u_clock_gate.u_icg_CLK_gate and FILLER_0_119_gate.
+      Merging cells FILLER_0_126_gate and FILLER_0_133_gate.
+      Merging cells FILLER_0_153_gate and FILLER_0_186_gate.
+      Merging cells FILLER_0_221_gate and FILLER_0_249_gate.
+      Merging cells FILLER_0_29_gate and FILLER_0_53_gate.
+      Merging cells FILLER_0_81_gate and FILLER_0_91_gate.
+      Merging cells FILLER_0_98_gate and FILLER_10_109_gate.
+      Merging cells FILLER_10_144_gate and FILLER_10_191_gate.
+      Merging cells FILLER_10_211_gate and FILLER_10_249_gate.
+      Merging cells FILLER_10_29_gate and FILLER_10_37_gate.
+      Merging cells FILLER_10_85_gate and FILLER_11_101_gate.
+      Merging cells FILLER_11_109_gate and FILLER_11_159_gate.
+      Merging cells FILLER_11_181_gate and FILLER_11_189_gate.
+      Merging cells FILLER_11_221_gate and FILLER_11_225_gate.
+      Merging cells FILLER_12_134_gate and FILLER_12_188_gate.
+      Merging cells FILLER_12_24_gate and FILLER_12_85_gate.
+      Merging cells FILLER_13_105_gate and FILLER_13_113_gate.
+      Merging cells FILLER_13_122_gate and FILLER_13_193_gate.
+      Merging cells FILLER_13_240_gate and FILLER_13_248_gate.
+      Merging cells FILLER_13_52_gate and FILLER_13_57_gate.
+      Merging cells FILLER_14_159_gate and FILLER_14_167_gate.
+      Merging cells FILLER_14_192_gate and FILLER_14_208_gate.
+      Merging cells FILLER_14_229_gate and FILLER_14_24_gate.
+      Merging cells FILLER_14_29_gate and FILLER_14_37_gate.
+      Merging cells FILLER_14_64_gate and FILLER_14_80_gate.
+      Merging cells FILLER_15_103_gate and FILLER_15_124_gate.
+      Merging cells FILLER_15_137_gate and FILLER_15_193_gate.
+      Merging cells FILLER_15_204_gate and FILLER_15_243_gate.
+      Merging cells FILLER_15_50_gate and FILLER_15_77_gate.
+      Merging cells FILLER_15_90_gate and FILLER_16_133_gate.
+      Merging cells FILLER_16_141_gate and FILLER_16_168_gate.
+      Merging cells FILLER_16_174_gate and FILLER_16_197_gate.
+      Merging cells FILLER_16_25_gate and FILLER_16_62_gate.
+      Merging cells FILLER_16_70_gate and FILLER_17_134_gate.
+      Merging cells FILLER_17_187_gate and FILLER_17_228_gate.
+      Merging cells FILLER_17_46_gate and FILLER_17_70_gate.
+      Merging cells FILLER_17_95_gate and FILLER_18_136_gate.
+      Merging cells FILLER_18_193_gate and FILLER_18_245_gate.
+      Merging cells FILLER_18_41_gate and FILLER_18_70_gate.
+      Merging cells FILLER_19_132_gate and FILLER_19_164_gate.
+      Merging cells FILLER_19_181_gate and FILLER_19_216_gate.
+      Merging cells FILLER_19_225_gate and FILLER_19_32_gate.
+      Merging cells FILLER_19_65_gate and FILLER_19_84_gate.
+      Merging cells FILLER_19_96_gate and FILLER_1_109_gate.
+      Merging cells FILLER_1_113_gate and FILLER_1_161_gate.
+      Merging cells FILLER_1_217_gate and FILLER_1_249_gate.
+      Merging cells FILLER_1_51_gate and FILLER_1_81_gate.
+      Merging cells FILLER_20_102_gate and FILLER_20_123_gate.
+      Merging cells FILLER_20_131_gate and FILLER_20_148_gate.
+      Merging cells FILLER_20_173_gate and FILLER_20_203_gate.
+      Merging cells FILLER_20_74_gate and FILLER_21_108_gate.
+      Merging cells FILLER_21_136_gate and FILLER_21_144_gate.
+      Merging cells FILLER_21_177_gate and FILLER_21_237_gate.
+      Merging cells FILLER_21_40_gate and FILLER_21_51_gate.
+      Merging cells FILLER_21_81_gate and FILLER_22_106_gate.
+      Merging cells FILLER_22_135_gate and FILLER_22_141_gate.
+      Merging cells FILLER_22_177_gate and FILLER_22_190_gate.
+      Merging cells FILLER_22_197_gate and FILLER_22_20_gate.
+      Merging cells FILLER_22_211_gate and FILLER_22_241_gate.
+      Merging cells FILLER_22_249_gate and FILLER_22_71_gate.
+      Merging cells FILLER_22_78_gate and FILLER_22_94_gate.
+      Merging cells FILLER_23_103_gate and FILLER_23_113_gate.
+      Merging cells FILLER_23_126_gate and FILLER_23_15_gate.
+      Merging cells FILLER_23_161_gate and FILLER_23_205_gate.
+      Merging cells FILLER_23_225_gate and FILLER_23_40_gate.
+      Merging cells FILLER_23_57_gate and FILLER_24_133_gate.
+      Merging cells FILLER_24_141_gate and FILLER_24_180_gate.
+      Merging cells FILLER_24_20_gate and FILLER_24_209_gate.
+      Merging cells FILLER_24_29_gate and FILLER_24_77_gate.
+      Merging cells FILLER_25_106_gate and FILLER_25_113_gate.
+      Merging cells FILLER_25_157_gate and FILLER_25_165_gate.
+      Merging cells FILLER_25_176_gate and FILLER_25_216_gate.
+      Merging cells FILLER_25_241_gate and FILLER_25_26_gate.
+      Merging cells FILLER_25_50_gate and FILLER_25_86_gate.
+      Merging cells FILLER_25_94_gate and FILLER_26_15_gate.
+      Merging cells FILLER_26_150_gate and FILLER_26_219_gate.
+      Merging cells FILLER_26_73_gate and FILLER_27_106_gate.
+      Merging cells FILLER_27_113_gate and FILLER_27_126_gate.
+      Merging cells FILLER_27_182_gate and FILLER_27_225_gate.
+      Merging cells FILLER_27_27_gate and FILLER_27_52_gate.
+      Merging cells FILLER_27_72_gate and FILLER_28_105_gate.
+      Merging cells FILLER_28_189_gate and FILLER_28_245_gate.
+      Merging cells FILLER_28_41_gate and FILLER_28_65_gate.
+      Merging cells FILLER_28_78_gate and FILLER_29_113_gate.
+      Merging cells FILLER_29_138_gate and FILLER_29_169_gate.
+      Merging cells FILLER_29_210_gate and FILLER_29_45_gate.
+      Merging cells FILLER_29_53_gate and FILLER_29_57_gate.
+      Merging cells FILLER_29_86_gate and FILLER_2_135_gate.
+      Merging cells FILLER_2_153_gate and FILLER_2_233_gate.
+      Merging cells FILLER_2_53_gate and FILLER_2_61_gate.
+      Merging cells FILLER_2_97_gate and FILLER_30_15_gate.
+      Merging cells FILLER_30_183_gate and FILLER_30_52_gate.
+      Merging cells FILLER_31_102_gate and FILLER_31_113_gate.
+      Merging cells FILLER_31_149_gate and FILLER_31_159_gate.
+      Merging cells FILLER_31_231_gate and FILLER_31_45_gate.
+      Merging cells FILLER_31_53_gate and FILLER_31_90_gate.
+      Merging cells FILLER_32_133_gate and FILLER_32_170_gate.
+      Merging cells FILLER_32_20_gate and FILLER_32_51_gate.
+      Merging cells FILLER_33_109_gate and FILLER_33_163_gate.
+      Merging cells FILLER_33_203_gate and FILLER_33_220_gate.
+      Merging cells FILLER_33_249_gate and FILLER_33_48_gate.
+      Merging cells FILLER_33_93_gate and FILLER_34_113_gate.
+      Merging cells FILLER_34_153_gate and FILLER_34_173_gate.
+      Merging cells FILLER_34_189_gate and FILLER_34_197_gate.
+      Merging cells FILLER_34_245_gate and FILLER_34_29_gate.
+      Merging cells FILLER_34_51_gate and FILLER_34_67_gate.
+      Merging cells FILLER_34_77_gate and FILLER_34_85_gate.
+      Merging cells FILLER_35_108_gate and FILLER_35_149_gate.
+      Merging cells FILLER_35_181_gate and FILLER_35_191_gate.
+      Merging cells FILLER_35_214_gate and FILLER_35_249_gate.
+      Merging cells FILLER_35_50_gate and FILLER_35_90_gate.
+      Merging cells FILLER_35_99_gate and FILLER_36_123_gate.
+      Merging cells FILLER_36_174_gate and FILLER_36_20_gate.
+      Merging cells FILLER_36_249_gate and FILLER_36_53_gate.
+      Merging cells FILLER_36_72_gate and FILLER_37_106_gate.
+      Merging cells FILLER_37_149_gate and FILLER_37_175_gate.
+      Merging cells FILLER_37_249_gate and FILLER_37_51_gate.
+      Merging cells FILLER_37_93_gate and FILLER_38_109_gate.
+      Merging cells FILLER_38_133_gate and FILLER_38_153_gate.
+      Merging cells FILLER_38_189_gate and FILLER_38_245_gate.
+      Merging cells FILLER_38_53_gate and FILLER_38_80_gate.
+      Merging cells FILLER_38_85_gate and FILLER_39_103_gate.
+      Merging cells FILLER_39_113_gate and FILLER_39_161_gate.
+      Merging cells FILLER_39_181_gate and FILLER_39_218_gate.
+      Merging cells FILLER_39_249_gate and FILLER_39_51_gate.
+      Merging cells FILLER_39_77_gate and FILLER_39_85_gate.
+      Merging cells FILLER_3_106_gate and FILLER_3_161_gate.
+      Merging cells FILLER_3_189_gate and FILLER_3_216_gate.
+      Merging cells FILLER_3_249_gate and FILLER_3_53_gate.
+      Merging cells FILLER_3_57_gate and FILLER_3_98_gate.
+      Merging cells FILLER_40_133_gate and FILLER_40_244_gate.
+      Merging cells FILLER_40_81_gate and FILLER_41_108_gate.
+      Merging cells FILLER_41_113_gate and FILLER_41_213_gate.
+      Merging cells FILLER_41_221_gate and FILLER_41_249_gate.
+      Merging cells FILLER_41_51_gate and FILLER_41_77_gate.
+      Merging cells FILLER_41_82_gate and FILLER_42_118_gate.
+      Merging cells FILLER_42_132_gate and FILLER_42_165_gate.
+      Merging cells FILLER_42_181_gate and FILLER_42_221_gate.
+      Merging cells FILLER_42_249_gate and FILLER_42_53_gate.
+      Merging cells FILLER_42_63_gate and FILLER_42_70_gate.
+      Merging cells FILLER_4_120_gate and FILLER_4_137_gate.
+      Merging cells FILLER_4_197_gate and FILLER_4_23_gate.
+      Merging cells FILLER_4_247_gate and FILLER_4_29_gate.
+      Merging cells FILLER_4_58_gate and FILLER_4_97_gate.
+      Merging cells FILLER_5_113_gate and FILLER_5_126_gate.
+      Merging cells FILLER_5_217_gate and FILLER_5_249_gate.
+      Merging cells FILLER_5_50_gate and FILLER_5_89_gate.
+      Merging cells FILLER_6_109_gate and FILLER_6_141_gate.
+      Merging cells FILLER_6_149_gate and FILLER_6_185_gate.
+      Merging cells FILLER_6_193_gate and FILLER_6_245_gate.
+      Merging cells FILLER_6_77_gate and FILLER_7_105_gate.
+      Merging cells FILLER_7_161_gate and FILLER_7_169_gate.
+      Merging cells FILLER_7_221_gate and FILLER_7_69_gate.
+      Merging cells FILLER_8_110_gate and FILLER_8_125_gate.
+      Merging cells FILLER_8_22_gate and FILLER_8_221_gate.
+      Merging cells FILLER_8_65_gate and FILLER_8_89_gate.
+      Merging cells FILLER_9_113_gate and FILLER_9_163_gate.
+      Merging cells FILLER_9_169_gate and FILLER_9_214_gate.
+      Merging cells FILLER_9_225_gate and FILLER_9_31_gate.
+      Merging cells FILLER_9_47_gate and FILLER_9_57_gate.
+      Merging cells PHY_EDGE_ROW_0_Left_43_gate and PHY_EDGE_ROW_0_Right_0_gate.
+      Merging cells PHY_EDGE_ROW_10_Left_53_gate and PHY_EDGE_ROW_10_Right_10_gate.
+      Merging cells PHY_EDGE_ROW_11_Left_54_gate and PHY_EDGE_ROW_11_Right_11_gate.
+      Merging cells PHY_EDGE_ROW_12_Left_55_gate and PHY_EDGE_ROW_12_Right_12_gate.
+      Merging cells PHY_EDGE_ROW_13_Left_56_gate and PHY_EDGE_ROW_13_Right_13_gate.
+      Merging cells PHY_EDGE_ROW_14_Left_57_gate and PHY_EDGE_ROW_14_Right_14_gate.
+      Merging cells PHY_EDGE_ROW_15_Left_58_gate and PHY_EDGE_ROW_15_Right_15_gate.
+      Merging cells PHY_EDGE_ROW_16_Left_59_gate and PHY_EDGE_ROW_16_Right_16_gate.
+      Merging cells PHY_EDGE_ROW_17_Left_60_gate and PHY_EDGE_ROW_17_Right_17_gate.
+      Merging cells PHY_EDGE_ROW_18_Left_61_gate and PHY_EDGE_ROW_18_Right_18_gate.
+      Merging cells PHY_EDGE_ROW_19_Left_62_gate and PHY_EDGE_ROW_19_Right_19_gate.
+      Merging cells PHY_EDGE_ROW_1_Left_44_gate and PHY_EDGE_ROW_1_Right_1_gate.
+      Merging cells PHY_EDGE_ROW_20_Left_63_gate and PHY_EDGE_ROW_20_Right_20_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_21_Right_21_gate.
+      Merging cells PHY_EDGE_ROW_22_Left_65_gate and PHY_EDGE_ROW_22_Right_22_gate.
+      Merging cells PHY_EDGE_ROW_23_Left_66_gate and PHY_EDGE_ROW_23_Right_23_gate.
+      Merging cells PHY_EDGE_ROW_24_Left_67_gate and PHY_EDGE_ROW_24_Right_24_gate.
+      Merging cells PHY_EDGE_ROW_25_Left_68_gate and PHY_EDGE_ROW_25_Right_25_gate.
+      Merging cells PHY_EDGE_ROW_26_Left_69_gate and PHY_EDGE_ROW_26_Right_26_gate.
+      Merging cells PHY_EDGE_ROW_27_Left_70_gate and PHY_EDGE_ROW_27_Right_27_gate.
+      Merging cells PHY_EDGE_ROW_28_Left_71_gate and PHY_EDGE_ROW_28_Right_28_gate.
+      Merging cells PHY_EDGE_ROW_29_Left_72_gate and PHY_EDGE_ROW_29_Right_29_gate.
+      Merging cells PHY_EDGE_ROW_2_Left_45_gate and PHY_EDGE_ROW_2_Right_2_gate.
+      Merging cells PHY_EDGE_ROW_30_Left_73_gate and PHY_EDGE_ROW_30_Right_30_gate.
+      Merging cells PHY_EDGE_ROW_31_Left_74_gate and PHY_EDGE_ROW_31_Right_31_gate.
+      Merging cells PHY_EDGE_ROW_32_Left_75_gate and PHY_EDGE_ROW_32_Right_32_gate.
+      Merging cells PHY_EDGE_ROW_33_Left_76_gate and PHY_EDGE_ROW_33_Right_33_gate.
+      Merging cells PHY_EDGE_ROW_34_Left_77_gate and PHY_EDGE_ROW_34_Right_34_gate.
+      Merging cells PHY_EDGE_ROW_35_Left_78_gate and PHY_EDGE_ROW_35_Right_35_gate.
+      Merging cells PHY_EDGE_ROW_36_Left_79_gate and PHY_EDGE_ROW_36_Right_36_gate.
+      Merging cells PHY_EDGE_ROW_37_Left_80_gate and PHY_EDGE_ROW_37_Right_37_gate.
+      Merging cells PHY_EDGE_ROW_38_Left_81_gate and PHY_EDGE_ROW_38_Right_38_gate.
+      Merging cells PHY_EDGE_ROW_39_Left_82_gate and PHY_EDGE_ROW_39_Right_39_gate.
+      Merging cells PHY_EDGE_ROW_3_Left_46_gate and PHY_EDGE_ROW_3_Right_3_gate.
+      Merging cells PHY_EDGE_ROW_40_Left_83_gate and PHY_EDGE_ROW_40_Right_40_gate.
+      Merging cells PHY_EDGE_ROW_41_Left_84_gate and PHY_EDGE_ROW_41_Right_41_gate.
+      Merging cells PHY_EDGE_ROW_42_Left_85_gate and PHY_EDGE_ROW_42_Right_42_gate.
+      Merging cells PHY_EDGE_ROW_4_Left_47_gate and PHY_EDGE_ROW_4_Right_4_gate.
+      Merging cells PHY_EDGE_ROW_5_Left_48_gate and PHY_EDGE_ROW_5_Right_5_gate.
+      Merging cells PHY_EDGE_ROW_6_Left_49_gate and PHY_EDGE_ROW_6_Right_6_gate.
+      Merging cells PHY_EDGE_ROW_7_Left_50_gate and PHY_EDGE_ROW_7_Right_7_gate.
+      Merging cells PHY_EDGE_ROW_8_Left_51_gate and PHY_EDGE_ROW_8_Right_8_gate.
+      Merging cells PHY_EDGE_ROW_9_Left_52_gate and PHY_EDGE_ROW_9_Right_9_gate.
+      Merging cells _404__gate and _405__gate.
+      Merging cells _406__gate and _407__gate.
+      Merging cells _408__gate and _409__gate.
+      Merging cells _410__gate and _411__gate.
+      Merging cells _412__gate and _413__gate.
+      Merging cells _414__gate and _415__gate.
+      Merging cells _416__gate and _417__gate.
+      Merging cells _418__gate and _419__gate.
+      Merging cells _420__gate and _421__gate.
+      Merging cells _422__gate and _423__gate.
+      Merging cells _424__gate and _425__gate.
+      Merging cells _426__gate and _427__gate.
+      Merging cells _428__gate and _429__gate.
+      Merging cells _430__gate and _431__gate.
+      Merging cells _432__gate and _433__gate.
+      Merging cells _434__gate and _435__gate.
+      Merging cells _436__gate and _437__gate.
+      Merging cells _438__gate and _439__gate.
+      Merging cells _440__gate and _441__gate.
+      Merging cells _442__gate and _443__gate.
+      Merging cells _444__gate and _445__gate.
+      Merging cells _446__gate and _447__gate.
+      Merging cells _448__gate and _449__gate.
+      Merging cells _450__gate and _451__gate.
+      Merging cells _452__gate and _453__gate.
+      Merging cells _454__gate and _455__gate.
+      Merging cells _456__gate and _457__gate.
+      Merging cells _458__gate and _459__gate.
+      Merging cells _460__gate and _461__gate.
+      Merging cells _462__gate and _463__gate.
+      Merging cells _464__gate and _465__gate.
+      Merging cells _466__gate and _467__gate.
+      Merging cells _468__gate and _469__gate.
+      Merging cells _470__gate and _471__gate.
+      Merging cells _472__gate and _473__gate.
+      Merging cells _474__gate and _475__gate.
+      Merging cells _476__gate and _477__gate.
+      Merging cells _478__gate and _479__gate.
+      Merging cells _480__gate and _481__gate.
+      Merging cells _482__gate and _483__gate.
+      Merging cells _484__gate and _485__gate.
+      Merging cells _486__gate and _487__gate.
+      Merging cells _488__gate and _489__gate.
+      Merging cells _490__gate and _491__gate.
+      Merging cells _492__gate and _493__gate.
+      Merging cells _494__gate and _495__gate.
+      Merging cells _496__gate and _497__gate.
+      Merging cells _498__gate and _499__gate.
+      Merging cells _500__gate and _501__gate.
+      Merging cells _502__gate and _503__gate.
+      Merging cells _504__gate and _505__gate.
+      Merging cells _506__gate and _507__gate.
+      Merging cells _508__gate and _509__gate.
+      Merging cells _510__gate and _511__gate.
+      Merging cells _512__gate and _513__gate.
+      Merging cells _514__gate and _515__gate.
+      Merging cells _516__gate and _517__gate.
+      Merging cells _518__gate and _519__gate.
+      Merging cells _520__gate and _521__gate.
+      Merging cells _522__gate and _523__gate.
+      Merging cells _524__gate and _525__gate.
+      Merging cells _526__gate and _527__gate.
+      Merging cells _528__gate and _529__gate.
+      Merging cells _530__gate and _531__gate.
+      Merging cells _532__gate and _533__gate.
+      Merging cells _534__gate and _535__gate.
+      Merging cells _536__gate and _537__gate.
+      Merging cells _538__gate and _539__gate.
+      Merging cells _540__gate and _541__gate.
+      Merging cells _542__gate and _543__gate.
+      Merging cells _544__gate and _545__gate.
+      Merging cells _546__gate and _547__gate.
+      Merging cells _548__gate and _549__gate.
+      Merging cells _550__gate and _551__gate.
+      Merging cells _552__gate and _553__gate.
+      Merging cells _554__gate and _555__gate.
+      Merging cells _556__gate and _557__gate.
+      Merging cells _558__gate and _559__gate.
+      Merging cells _560__gate and _561__gate.
+      Merging cells _562__gate and _563__gate.
+      Merging cells _564__gate and _565__gate.
+      Merging cells _566__gate and _567__gate.
+      Merging cells _568__gate and _569__gate.
+      Merging cells _570__gate and _571__gate.
+      Merging cells _572__gate and _573__gate.
+      Merging cells _574__gate and _575__gate.
+      Merging cells _576__gate and _577__gate.
+      Merging cells _578__gate and _579__gate.
+      Merging cells _580__gate and _581__gate.
+      Merging cells _582__gate and _583__gate.
+      Merging cells _584__gate and _585__gate.
+      Merging cells _586__gate and _587__gate.
+      Merging cells _588__gate and _589__gate.
+      Merging cells _590__gate and _591__gate.
+      Merging cells _592__gate and _593__gate.
+      Merging cells _594__gate and _595__gate.
+      Merging cells _596__gate and _597__gate.
+      Merging cells _598__gate and _599__gate.
+      Merging cells _600__gate and _601__gate.
+      Merging cells _602__gate and _603__gate.
+      Merging cells _604__gate and _605__gate.
+      Merging cells _606__gate and _607__gate.
+      Merging cells _608__gate and _609__gate.
+      Merging cells _610__gate and _611__gate.
+      Merging cells _612__gate and _613__gate.
+      Merging cells _614__gate and _615__gate.
+      Merging cells _616__gate and _617__gate.
+      Merging cells _618__gate and _619__gate.
+      Merging cells _620__gate and _621__gate.
+      Merging cells _622__gate and _623__gate.
+      Merging cells _624__gate and _625__gate.
+      Merging cells _626__gate and _627__gate.
+      Merging cells _628__gate and _629__gate.
+      Merging cells _630__gate and _631__gate.
+      Merging cells _632__gate and _633__gate.
+      Merging cells _634__gate and _635__gate.
+      Merging cells _636__gate and _637__gate.
+      Merging cells _638__gate and _639__gate.
+      Merging cells _640__gate and _641__gate.
+      Merging cells _642__gate and _643__gate.
+      Merging cells _644__gate and _645__gate.
+      Merging cells _646__gate and _647__gate.
+      Merging cells _648__gate and _649__gate.
+      Merging cells _650__gate and _651__gate.
+      Merging cells _652__gate and _653__gate.
+      Merging cells _654__gate and _655__gate.
+      Merging cells _656__gate and _657__gate.
+      Merging cells _658__gate and _659__gate.
+      Merging cells _660__gate and _661__gate.
+      Merging cells _662__gate and _663__gate.
+      Merging cells _664__gate and _665__gate.
+      Merging cells _666__gate and _667__gate.
+      Merging cells _668__gate and _669__gate.
+      Merging cells _670__gate and _671__gate.
+      Merging cells _672__gate and _673__gate.
+      Merging cells _674__gate and _675__gate.
+      Merging cells _676__gate and _677__gate.
+      Merging cells _678__gate and _679__gate.
+      Merging cells _680__gate and _681__gate.
+      Merging cells _682__gate and _683__gate.
+      Merging cells _684__gate and _685__gate.
+      Merging cells _686__gate and _687__gate.
+      Merging cells _688__gate and _689__gate.
+      Merging cells _690__gate and _691__gate.
+      Merging cells _692__gate and _693__gate.
+      Merging cells _694__gate and _695__gate.
+      Merging cells _696__gate and _697__gate.
+      Merging cells _698__gate and _699__gate.
+      Merging cells _700__gate and _701__gate.
+      Merging cells _702__gate and _703__gate.
+      Merging cells _704__gate and _705__gate.
+      Merging cells _706__gate and _707__gate.
+      Merging cells _708__gate and _709__gate.
+      Merging cells _710__gate and _711__gate.
+      Merging cells _712__gate and _713__gate.
+      Merging cells _714__gate and _715__gate.
+      Merging cells _716__gate and _717__gate.
+      Merging cells _718__gate and _719__gate.
+      Merging cells _720__gate and _721__gate.
+      Merging cells _722__gate and _723__gate.
+      Merging cells _724__gate and _725__gate.
+      Merging cells _726__gate and _727__gate.
+      Merging cells _728__gate and _729__gate.
+      Merging cells _730__gate and _731__gate.
+      Merging cells _732__gate and _733__gate.
+      Merging cells _734__gate and _735__gate.
+      Merging cells _736__gate and _737__gate.
+      Merging cells _738__gate and _739__gate.
+      Merging cells _740__gate and _741__gate.
+      Merging cells _742__gate and _743__gate.
+      Merging cells _744__gate and _745__gate.
+      Merging cells _746__gate and _747__gate.
+      Merging cells _748__gate and _749__gate.
+      Merging cells _750__gate and _751__gate.
+      Merging cells _752__gate and _753__gate.
+      Merging cells _754__gate and _755__gate.
+      Merging cells _756__gate and _757__gate.
+      Merging cells _758__gate and _759__gate.
+      Merging cells _760__gate and _761__gate.
+      Merging cells _762__gate and _763__gate.
+      Merging cells _764__gate and _765__gate.
+      Merging cells _766__gate and _767__gate.
+      Merging cells _768__gate and _769__gate.
+      Merging cells _770__gate and _771__gate.
+      Merging cells _772__gate and _773__gate.
+      Merging cells _774__gate and _775__gate.
+      Merging cells _776__gate and _777__gate.
+      Merging cells _778__gate and _779__gate.
+      Merging cells _780__gate and _781__gate.
+      Merging cells _782__gate and _783__gate.
+      Merging cells _784__gate and _785__gate.
+      Merging cells _786__gate and _787__gate.
+      Merging cells _788__gate and _789__gate.
+      Merging cells _790__gate and _791__gate.
+      Merging cells _792__gate and _793__gate.
+      Merging cells _794__gate and _795__gate.
+      Merging cells _796__gate and _797__gate.
+      Merging cells _798__gate and _799__gate.
+      Merging cells _800__gate and _801__gate.
+      Merging cells _802__gate and _803__gate.
+      Merging cells _804__gate and _805__gate.
+      Merging cells _806__gate and _807__gate.
+      Merging cells _808__gate and _809__gate.
+      Merging cells _810__gate and _811__gate.
+      Merging cells _812__gate and _813__gate.
+      Merging cells _814__gate and _815__gate.
+      Merging cells _816__gate and _817__gate.
+      Merging cells _818__gate and _819__gate.
+      Merging cells _820__gate and _821__gate.
+      Merging cells _822__gate and _823__gate.
+      Merging cells _824__gate and _825__gate.
+      Merging cells _826__gate and _827__gate.
+      Merging cells _828__gate and _829__gate.
+      Merging cells _830__gate and _831__gate.
+      Merging cells _832__gate and _833__gate.
+      Merging cells _834__gate and _835__gate.
+      Merging cells _836__gate and _837__gate.
+      Merging cells _838__gate and _839__gate.
+      Merging cells _840__gate and _841__gate.
+      Merging cells _842__gate and _843__gate.
+      Merging cells _844__gate and _845__gate.
+      Merging cells _846__gate and _847__gate.
+      Merging cells _848__gate and _849__gate.
+      Merging cells _850__gate and _851__gate.
+      Merging cells _852__gate and _853__gate.
+      Merging cells _854__gate and _855__gate.
+      Merging cells _856__gate and _857__gate.
+      Merging cells _858__gate and _859__gate.
+      Merging cells _860__gate and _861__gate.
+      Merging cells _862__gate and _863__gate.
+      Merging cells _864__gate and _865__gate.
+      Merging cells _866__gate and _867__gate.
+      Merging cells _868__gate and _869__gate.
+      Merging cells _870__gate and _871__gate.
+      Merging cells _872__gate and _873__gate.
+      Merging cells _874__gate and _875__gate.
+      Merging cells _876__gate and _877__gate.
+      Merging cells _878__gate and _879__gate.
+      Merging cells _880__gate and _881__gate.
+      Merging cells clkbuf_0_gclk_gate and clkbuf_2_0__f_gclk_gate.
+      Merging cells clkbuf_2_1__f_gclk_gate and clkbuf_2_2__f_gclk_gate.
+      Merging cells clkbuf_2_3__f_gclk_gate and clkload0_gate.
+      Merging cells clkload1_gate and clkload2_gate.
+      Merging cells input1_gate and input10_gate.
+      Merging cells input11_gate and input12_gate.
+      Merging cells input13_gate and input14_gate.
+      Merging cells input15_gate and input16_gate.
+      Merging cells input17_gate and input18_gate.
+      Merging cells input19_gate and input2_gate.
+      Merging cells input20_gate and input21_gate.
+      Merging cells input22_gate and input23_gate.
+      Merging cells input24_gate and input25_gate.
+      Merging cells input26_gate and input27_gate.
+      Merging cells input28_gate and input29_gate.
+      Merging cells input3_gate and input30_gate.
+      Merging cells input31_gate and input32_gate.
+      Merging cells input33_gate and input34_gate.
+      Merging cells input35_gate and input36_gate.
+      Merging cells input37_gate and input38_gate.
+      Merging cells input4_gate and input5_gate.
+      Merging cells input6_gate and input7_gate.
+      Merging cells input8_gate and input9_gate.
+      Merging cells output39_gate and output40_gate.
+      Merging cells output41_gate and output42_gate.
+      Merging cells output43_gate and output44_gate.
+      Merging cells output45_gate and output46_gate.
+      Merging cells output47_gate and output48_gate.
+      Merging cells output49_gate and output50_gate.
+      Merging cells output51_gate and output52_gate.
+      Merging cells output53_gate and output54_gate.
+      Merging cells output55_gate and output56_gate.
+      Merging cells output57_gate and output58_gate.
+  Starting iteration 2.
+    Fwd merging 494 $scopeinfo cells (from group of 496) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input12_A_gate.
+      Merging cells ANTENNA_input14_A_gate and ANTENNA_input16_A_gate.
+      Merging cells ANTENNA_input18_A_gate and ANTENNA_input1_A_gate.
+      Merging cells ANTENNA_input21_A_gate and ANTENNA_input23_A_gate.
+      Merging cells ANTENNA_input25_A_gate and ANTENNA_input27_A_gate.
+      Merging cells ANTENNA_input29_A_gate and ANTENNA_input30_A_gate.
+      Merging cells ANTENNA_input32_A_gate and ANTENNA_input34_A_gate.
+      Merging cells ANTENNA_input36_A_gate and ANTENNA_input38_A_gate.
+      Merging cells ANTENNA_input4_A_gate and ANTENNA_input6_A_gate.
+      Merging cells ANTENNA_input8_A_gate and ANTENNA_u_clock_gate.u_icg_CLK_gate.
+      Merging cells FILLER_0_126_gate and FILLER_0_153_gate.
+      Merging cells FILLER_0_221_gate and FILLER_0_29_gate.
+      Merging cells FILLER_0_81_gate and FILLER_0_98_gate.
+      Merging cells FILLER_10_144_gate and FILLER_10_211_gate.
+      Merging cells FILLER_10_29_gate and FILLER_10_85_gate.
+      Merging cells FILLER_11_109_gate and FILLER_11_181_gate.
+      Merging cells FILLER_11_221_gate and FILLER_12_134_gate.
+      Merging cells FILLER_12_24_gate and FILLER_13_105_gate.
+      Merging cells FILLER_13_122_gate and FILLER_13_240_gate.
+      Merging cells FILLER_13_52_gate and FILLER_14_159_gate.
+      Merging cells FILLER_14_192_gate and FILLER_14_229_gate.
+      Merging cells FILLER_14_29_gate and FILLER_14_64_gate.
+      Merging cells FILLER_15_103_gate and FILLER_15_137_gate.
+      Merging cells FILLER_15_204_gate and FILLER_15_50_gate.
+      Merging cells FILLER_15_90_gate and FILLER_16_141_gate.
+      Merging cells FILLER_16_174_gate and FILLER_16_25_gate.
+      Merging cells FILLER_16_70_gate and FILLER_17_187_gate.
+      Merging cells FILLER_17_46_gate and FILLER_17_95_gate.
+      Merging cells FILLER_18_193_gate and FILLER_18_41_gate.
+      Merging cells FILLER_19_132_gate and FILLER_19_181_gate.
+      Merging cells FILLER_19_225_gate and FILLER_19_65_gate.
+      Merging cells FILLER_19_96_gate and FILLER_1_113_gate.
+      Merging cells FILLER_1_217_gate and FILLER_1_51_gate.
+      Merging cells FILLER_20_102_gate and FILLER_20_131_gate.
+      Merging cells FILLER_20_173_gate and FILLER_20_74_gate.
+      Merging cells FILLER_21_136_gate and FILLER_21_177_gate.
+      Merging cells FILLER_21_40_gate and FILLER_21_81_gate.
+      Merging cells FILLER_22_135_gate and FILLER_22_177_gate.
+      Merging cells FILLER_22_197_gate and FILLER_22_211_gate.
+      Merging cells FILLER_22_249_gate and FILLER_22_78_gate.
+      Merging cells FILLER_23_103_gate and FILLER_23_126_gate.
+      Merging cells FILLER_23_161_gate and FILLER_23_225_gate.
+      Merging cells FILLER_23_57_gate and FILLER_24_141_gate.
+      Merging cells FILLER_24_20_gate and FILLER_24_29_gate.
+      Merging cells FILLER_25_106_gate and FILLER_25_157_gate.
+      Merging cells FILLER_25_176_gate and FILLER_25_241_gate.
+      Merging cells FILLER_25_50_gate and FILLER_25_94_gate.
+      Merging cells FILLER_26_150_gate and FILLER_26_73_gate.
+      Merging cells FILLER_27_113_gate and FILLER_27_182_gate.
+      Merging cells FILLER_27_27_gate and FILLER_27_72_gate.
+      Merging cells FILLER_28_189_gate and FILLER_28_41_gate.
+      Merging cells FILLER_28_78_gate and FILLER_29_138_gate.
+      Merging cells FILLER_29_210_gate and FILLER_29_53_gate.
+      Merging cells FILLER_29_86_gate and FILLER_2_153_gate.
+      Merging cells FILLER_2_53_gate and FILLER_2_97_gate.
+      Merging cells FILLER_30_183_gate and FILLER_31_102_gate.
+      Merging cells FILLER_31_149_gate and FILLER_31_231_gate.
+      Merging cells FILLER_31_53_gate and FILLER_32_133_gate.
+      Merging cells FILLER_32_20_gate and FILLER_33_109_gate.
+      Merging cells FILLER_33_203_gate and FILLER_33_249_gate.
+      Merging cells FILLER_33_93_gate and FILLER_34_153_gate.
+      Merging cells FILLER_34_189_gate and FILLER_34_245_gate.
+      Merging cells FILLER_34_51_gate and FILLER_34_77_gate.
+      Merging cells FILLER_35_108_gate and FILLER_35_181_gate.
+      Merging cells FILLER_35_214_gate and FILLER_35_50_gate.
+      Merging cells FILLER_35_99_gate and FILLER_36_174_gate.
+      Merging cells FILLER_36_249_gate and FILLER_36_72_gate.
+      Merging cells FILLER_37_149_gate and FILLER_37_249_gate.
+      Merging cells FILLER_37_93_gate and FILLER_38_133_gate.
+      Merging cells FILLER_38_189_gate and FILLER_38_53_gate.
+      Merging cells FILLER_38_85_gate and FILLER_39_113_gate.
+      Merging cells FILLER_39_181_gate and FILLER_39_249_gate.
+      Merging cells FILLER_39_77_gate and FILLER_3_106_gate.
+      Merging cells FILLER_3_189_gate and FILLER_3_249_gate.
+      Merging cells FILLER_3_57_gate and FILLER_40_133_gate.
+      Merging cells FILLER_40_81_gate and FILLER_41_113_gate.
+      Merging cells FILLER_41_221_gate and FILLER_41_51_gate.
+      Merging cells FILLER_41_82_gate and FILLER_42_132_gate.
+      Merging cells FILLER_42_181_gate and FILLER_42_249_gate.
+      Merging cells FILLER_42_63_gate and FILLER_4_120_gate.
+      Merging cells FILLER_4_197_gate and FILLER_4_247_gate.
+      Merging cells FILLER_4_58_gate and FILLER_5_113_gate.
+      Merging cells FILLER_5_217_gate and FILLER_5_50_gate.
+      Merging cells FILLER_6_109_gate and FILLER_6_149_gate.
+      Merging cells FILLER_6_193_gate and FILLER_6_77_gate.
+      Merging cells FILLER_7_161_gate and FILLER_7_221_gate.
+      Merging cells FILLER_8_110_gate and FILLER_8_22_gate.
+      Merging cells FILLER_8_65_gate and FILLER_9_113_gate.
+      Merging cells FILLER_9_169_gate and FILLER_9_225_gate.
+      Merging cells FILLER_9_47_gate and PHY_EDGE_ROW_0_Left_43_gate.
+      Merging cells PHY_EDGE_ROW_10_Left_53_gate and PHY_EDGE_ROW_11_Left_54_gate.
+      Merging cells PHY_EDGE_ROW_12_Left_55_gate and PHY_EDGE_ROW_13_Left_56_gate.
+      Merging cells PHY_EDGE_ROW_14_Left_57_gate and PHY_EDGE_ROW_15_Left_58_gate.
+      Merging cells PHY_EDGE_ROW_16_Left_59_gate and PHY_EDGE_ROW_17_Left_60_gate.
+      Merging cells PHY_EDGE_ROW_18_Left_61_gate and PHY_EDGE_ROW_19_Left_62_gate.
+      Merging cells PHY_EDGE_ROW_1_Left_44_gate and PHY_EDGE_ROW_20_Left_63_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_22_Left_65_gate.
+      Merging cells PHY_EDGE_ROW_23_Left_66_gate and PHY_EDGE_ROW_24_Left_67_gate.
+      Merging cells PHY_EDGE_ROW_25_Left_68_gate and PHY_EDGE_ROW_26_Left_69_gate.
+      Merging cells PHY_EDGE_ROW_27_Left_70_gate and PHY_EDGE_ROW_28_Left_71_gate.
+      Merging cells PHY_EDGE_ROW_29_Left_72_gate and PHY_EDGE_ROW_2_Left_45_gate.
+      Merging cells PHY_EDGE_ROW_30_Left_73_gate and PHY_EDGE_ROW_31_Left_74_gate.
+      Merging cells PHY_EDGE_ROW_32_Left_75_gate and PHY_EDGE_ROW_33_Left_76_gate.
+      Merging cells PHY_EDGE_ROW_34_Left_77_gate and PHY_EDGE_ROW_35_Left_78_gate.
+      Merging cells PHY_EDGE_ROW_36_Left_79_gate and PHY_EDGE_ROW_37_Left_80_gate.
+      Merging cells PHY_EDGE_ROW_38_Left_81_gate and PHY_EDGE_ROW_39_Left_82_gate.
+      Merging cells PHY_EDGE_ROW_3_Left_46_gate and PHY_EDGE_ROW_40_Left_83_gate.
+      Merging cells PHY_EDGE_ROW_41_Left_84_gate and PHY_EDGE_ROW_42_Left_85_gate.
+      Merging cells PHY_EDGE_ROW_4_Left_47_gate and PHY_EDGE_ROW_5_Left_48_gate.
+      Merging cells PHY_EDGE_ROW_6_Left_49_gate and PHY_EDGE_ROW_7_Left_50_gate.
+      Merging cells PHY_EDGE_ROW_8_Left_51_gate and PHY_EDGE_ROW_9_Left_52_gate.
+      Merging cells _404__gate and _406__gate.
+      Merging cells _408__gate and _410__gate.
+      Merging cells _412__gate and _414__gate.
+      Merging cells _416__gate and _418__gate.
+      Merging cells _420__gate and _422__gate.
+      Merging cells _424__gate and _426__gate.
+      Merging cells _428__gate and _430__gate.
+      Merging cells _432__gate and _434__gate.
+      Merging cells _436__gate and _438__gate.
+      Merging cells _440__gate and _442__gate.
+      Merging cells _444__gate and _446__gate.
+      Merging cells _448__gate and _450__gate.
+      Merging cells _452__gate and _454__gate.
+      Merging cells _456__gate and _458__gate.
+      Merging cells _460__gate and _462__gate.
+      Merging cells _464__gate and _466__gate.
+      Merging cells _468__gate and _470__gate.
+      Merging cells _472__gate and _474__gate.
+      Merging cells _476__gate and _478__gate.
+      Merging cells _480__gate and _482__gate.
+      Merging cells _484__gate and _486__gate.
+      Merging cells _488__gate and _490__gate.
+      Merging cells _492__gate and _494__gate.
+      Merging cells _496__gate and _498__gate.
+      Merging cells _500__gate and _502__gate.
+      Merging cells _504__gate and _506__gate.
+      Merging cells _508__gate and _510__gate.
+      Merging cells _512__gate and _514__gate.
+      Merging cells _516__gate and _518__gate.
+      Merging cells _520__gate and _522__gate.
+      Merging cells _524__gate and _526__gate.
+      Merging cells _528__gate and _530__gate.
+      Merging cells _532__gate and _534__gate.
+      Merging cells _536__gate and _538__gate.
+      Merging cells _540__gate and _542__gate.
+      Merging cells _544__gate and _546__gate.
+      Merging cells _548__gate and _550__gate.
+      Merging cells _552__gate and _554__gate.
+      Merging cells _556__gate and _558__gate.
+      Merging cells _560__gate and _562__gate.
+      Merging cells _564__gate and _566__gate.
+      Merging cells _568__gate and _570__gate.
+      Merging cells _572__gate and _574__gate.
+      Merging cells _576__gate and _578__gate.
+      Merging cells _580__gate and _582__gate.
+      Merging cells _584__gate and _586__gate.
+      Merging cells _588__gate and _590__gate.
+      Merging cells _592__gate and _594__gate.
+      Merging cells _596__gate and _598__gate.
+      Merging cells _600__gate and _602__gate.
+      Merging cells _604__gate and _606__gate.
+      Merging cells _608__gate and _610__gate.
+      Merging cells _612__gate and _614__gate.
+      Merging cells _616__gate and _618__gate.
+      Merging cells _620__gate and _622__gate.
+      Merging cells _624__gate and _626__gate.
+      Merging cells _628__gate and _630__gate.
+      Merging cells _632__gate and _634__gate.
+      Merging cells _636__gate and _638__gate.
+      Merging cells _640__gate and _642__gate.
+      Merging cells _644__gate and _646__gate.
+      Merging cells _648__gate and _650__gate.
+      Merging cells _652__gate and _654__gate.
+      Merging cells _656__gate and _658__gate.
+      Merging cells _660__gate and _662__gate.
+      Merging cells _664__gate and _666__gate.
+      Merging cells _668__gate and _670__gate.
+      Merging cells _672__gate and _674__gate.
+      Merging cells _676__gate and _678__gate.
+      Merging cells _680__gate and _682__gate.
+      Merging cells _684__gate and _686__gate.
+      Merging cells _688__gate and _690__gate.
+      Merging cells _692__gate and _694__gate.
+      Merging cells _696__gate and _698__gate.
+      Merging cells _700__gate and _702__gate.
+      Merging cells _704__gate and _706__gate.
+      Merging cells _708__gate and _710__gate.
+      Merging cells _712__gate and _714__gate.
+      Merging cells _716__gate and _718__gate.
+      Merging cells _720__gate and _722__gate.
+      Merging cells _724__gate and _726__gate.
+      Merging cells _728__gate and _730__gate.
+      Merging cells _732__gate and _734__gate.
+      Merging cells _736__gate and _738__gate.
+      Merging cells _740__gate and _742__gate.
+      Merging cells _744__gate and _746__gate.
+      Merging cells _748__gate and _750__gate.
+      Merging cells _752__gate and _754__gate.
+      Merging cells _756__gate and _758__gate.
+      Merging cells _760__gate and _762__gate.
+      Merging cells _764__gate and _766__gate.
+      Merging cells _768__gate and _770__gate.
+      Merging cells _772__gate and _774__gate.
+      Merging cells _776__gate and _778__gate.
+      Merging cells _780__gate and _782__gate.
+      Merging cells _784__gate and _786__gate.
+      Merging cells _788__gate and _790__gate.
+      Merging cells _792__gate and _794__gate.
+      Merging cells _796__gate and _798__gate.
+      Merging cells _800__gate and _802__gate.
+      Merging cells _804__gate and _806__gate.
+      Merging cells _808__gate and _810__gate.
+      Merging cells _812__gate and _814__gate.
+      Merging cells _816__gate and _818__gate.
+      Merging cells _820__gate and _822__gate.
+      Merging cells _824__gate and _826__gate.
+      Merging cells _828__gate and _830__gate.
+      Merging cells _832__gate and _834__gate.
+      Merging cells _836__gate and _838__gate.
+      Merging cells _840__gate and _842__gate.
+      Merging cells _844__gate and _846__gate.
+      Merging cells _848__gate and _850__gate.
+      Merging cells _852__gate and _854__gate.
+      Merging cells _856__gate and _858__gate.
+      Merging cells _860__gate and _862__gate.
+      Merging cells _864__gate and _866__gate.
+      Merging cells _868__gate and _870__gate.
+      Merging cells _872__gate and _874__gate.
+      Merging cells _876__gate and _878__gate.
+      Merging cells _880__gate and clkbuf_0_gclk_gate.
+      Merging cells clkbuf_2_1__f_gclk_gate and clkbuf_2_3__f_gclk_gate.
+      Merging cells clkload1_gate and input1_gate.
+      Merging cells input11_gate and input13_gate.
+      Merging cells input15_gate and input17_gate.
+      Merging cells input19_gate and input20_gate.
+      Merging cells input22_gate and input24_gate.
+      Merging cells input26_gate and input28_gate.
+      Merging cells input3_gate and input31_gate.
+      Merging cells input33_gate and input35_gate.
+      Merging cells input37_gate and input4_gate.
+      Merging cells input6_gate and input8_gate.
+      Merging cells output39_gate and output41_gate.
+      Merging cells output43_gate and output45_gate.
+      Merging cells output47_gate and output49_gate.
+      Merging cells output51_gate and output53_gate.
+      Merging cells output55_gate and output57_gate.
+  Starting iteration 3.
+    Fwd merging 246 $scopeinfo cells (from group of 249) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input14_A_gate.
+      Merging cells ANTENNA_input18_A_gate and ANTENNA_input21_A_gate.
+      Merging cells ANTENNA_input25_A_gate and ANTENNA_input29_A_gate.
+      Merging cells ANTENNA_input32_A_gate and ANTENNA_input36_A_gate.
+      Merging cells ANTENNA_input4_A_gate and ANTENNA_input8_A_gate.
+      Merging cells FILLER_0_126_gate and FILLER_0_221_gate.
+      Merging cells FILLER_0_81_gate and FILLER_10_144_gate.
+      Merging cells FILLER_10_29_gate and FILLER_11_109_gate.
+      Merging cells FILLER_11_221_gate and FILLER_12_24_gate.
+      Merging cells FILLER_13_122_gate and FILLER_13_52_gate.
+      Merging cells FILLER_14_192_gate and FILLER_14_29_gate.
+      Merging cells FILLER_15_103_gate and FILLER_15_204_gate.
+      Merging cells FILLER_15_90_gate and FILLER_16_174_gate.
+      Merging cells FILLER_16_70_gate and FILLER_17_46_gate.
+      Merging cells FILLER_18_193_gate and FILLER_19_132_gate.
+      Merging cells FILLER_19_225_gate and FILLER_19_96_gate.
+      Merging cells FILLER_1_217_gate and FILLER_20_102_gate.
+      Merging cells FILLER_20_173_gate and FILLER_21_136_gate.
+      Merging cells FILLER_21_40_gate and FILLER_22_135_gate.
+      Merging cells FILLER_22_197_gate and FILLER_22_249_gate.
+      Merging cells FILLER_23_103_gate and FILLER_23_161_gate.
+      Merging cells FILLER_23_57_gate and FILLER_24_20_gate.
+      Merging cells FILLER_25_106_gate and FILLER_25_176_gate.
+      Merging cells FILLER_25_50_gate and FILLER_26_150_gate.
+      Merging cells FILLER_27_113_gate and FILLER_27_27_gate.
+      Merging cells FILLER_28_189_gate and FILLER_28_78_gate.
+      Merging cells FILLER_29_210_gate and FILLER_29_86_gate.
+      Merging cells FILLER_2_53_gate and FILLER_30_183_gate.
+      Merging cells FILLER_31_149_gate and FILLER_31_53_gate.
+      Merging cells FILLER_32_20_gate and FILLER_33_203_gate.
+      Merging cells FILLER_33_93_gate and FILLER_34_189_gate.
+      Merging cells FILLER_34_51_gate and FILLER_35_108_gate.
+      Merging cells FILLER_35_214_gate and FILLER_35_99_gate.
+      Merging cells FILLER_36_249_gate and FILLER_37_149_gate.
+      Merging cells FILLER_37_93_gate and FILLER_38_189_gate.
+      Merging cells FILLER_38_85_gate and FILLER_39_181_gate.
+      Merging cells FILLER_39_77_gate and FILLER_3_189_gate.
+      Merging cells FILLER_3_57_gate and FILLER_40_81_gate.
+      Merging cells FILLER_41_221_gate and FILLER_41_82_gate.
+      Merging cells FILLER_42_181_gate and FILLER_42_63_gate.
+      Merging cells FILLER_4_197_gate and FILLER_4_58_gate.
+      Merging cells FILLER_5_217_gate and FILLER_6_109_gate.
+      Merging cells FILLER_6_193_gate and FILLER_7_161_gate.
+      Merging cells FILLER_8_110_gate and FILLER_8_65_gate.
+      Merging cells FILLER_9_169_gate and FILLER_9_47_gate.
+      Merging cells PHY_EDGE_ROW_10_Left_53_gate and PHY_EDGE_ROW_12_Left_55_gate.
+      Merging cells PHY_EDGE_ROW_14_Left_57_gate and PHY_EDGE_ROW_16_Left_59_gate.
+      Merging cells PHY_EDGE_ROW_18_Left_61_gate and PHY_EDGE_ROW_1_Left_44_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_23_Left_66_gate.
+      Merging cells PHY_EDGE_ROW_25_Left_68_gate and PHY_EDGE_ROW_27_Left_70_gate.
+      Merging cells PHY_EDGE_ROW_29_Left_72_gate and PHY_EDGE_ROW_30_Left_73_gate.
+      Merging cells PHY_EDGE_ROW_32_Left_75_gate and PHY_EDGE_ROW_34_Left_77_gate.
+      Merging cells PHY_EDGE_ROW_36_Left_79_gate and PHY_EDGE_ROW_38_Left_81_gate.
+      Merging cells PHY_EDGE_ROW_3_Left_46_gate and PHY_EDGE_ROW_41_Left_84_gate.
+      Merging cells PHY_EDGE_ROW_4_Left_47_gate and PHY_EDGE_ROW_6_Left_49_gate.
+      Merging cells PHY_EDGE_ROW_8_Left_51_gate and _404__gate.
+      Merging cells _408__gate and _412__gate.
+      Merging cells _416__gate and _420__gate.
+      Merging cells _424__gate and _428__gate.
+      Merging cells _432__gate and _436__gate.
+      Merging cells _440__gate and _444__gate.
+      Merging cells _448__gate and _452__gate.
+      Merging cells _456__gate and _460__gate.
+      Merging cells _464__gate and _468__gate.
+      Merging cells _472__gate and _476__gate.
+      Merging cells _480__gate and _484__gate.
+      Merging cells _488__gate and _492__gate.
+      Merging cells _496__gate and _500__gate.
+      Merging cells _504__gate and _508__gate.
+      Merging cells _512__gate and _516__gate.
+      Merging cells _520__gate and _524__gate.
+      Merging cells _528__gate and _532__gate.
+      Merging cells _536__gate and _540__gate.
+      Merging cells _544__gate and _548__gate.
+      Merging cells _552__gate and _556__gate.
+      Merging cells _560__gate and _564__gate.
+      Merging cells _568__gate and _572__gate.
+      Merging cells _576__gate and _580__gate.
+      Merging cells _584__gate and _588__gate.
+      Merging cells _592__gate and _596__gate.
+      Merging cells _600__gate and _604__gate.
+      Merging cells _608__gate and _612__gate.
+      Merging cells _616__gate and _620__gate.
+      Merging cells _624__gate and _628__gate.
+      Merging cells _632__gate and _636__gate.
+      Merging cells _640__gate and _644__gate.
+      Merging cells _648__gate and _652__gate.
+      Merging cells _656__gate and _660__gate.
+      Merging cells _664__gate and _668__gate.
+      Merging cells _672__gate and _676__gate.
+      Merging cells _680__gate and _684__gate.
+      Merging cells _688__gate and _692__gate.
+      Merging cells _696__gate and _700__gate.
+      Merging cells _704__gate and _708__gate.
+      Merging cells _712__gate and _716__gate.
+      Merging cells _720__gate and _724__gate.
+      Merging cells _728__gate and _732__gate.
+      Merging cells _736__gate and _740__gate.
+      Merging cells _744__gate and _748__gate.
+      Merging cells _752__gate and _756__gate.
+      Merging cells _760__gate and _764__gate.
+      Merging cells _768__gate and _772__gate.
+      Merging cells _776__gate and _780__gate.
+      Merging cells _784__gate and _788__gate.
+      Merging cells _792__gate and _796__gate.
+      Merging cells _800__gate and _804__gate.
+      Merging cells _808__gate and _812__gate.
+      Merging cells _816__gate and _820__gate.
+      Merging cells _824__gate and _828__gate.
+      Merging cells _832__gate and _836__gate.
+      Merging cells _840__gate and _844__gate.
+      Merging cells _848__gate and _852__gate.
+      Merging cells _856__gate and _860__gate.
+      Merging cells _864__gate and _868__gate.
+      Merging cells _872__gate and _876__gate.
+      Merging cells _880__gate and clkbuf_2_1__f_gclk_gate.
+      Merging cells clkload1_gate and input11_gate.
+      Merging cells input15_gate and input19_gate.
+      Merging cells input22_gate and input26_gate.
+      Merging cells input3_gate and input33_gate.
+      Merging cells input37_gate and input6_gate.
+      Merging cells output39_gate and output43_gate.
+      Merging cells output47_gate and output51_gate.
+  Starting iteration 4.
+    Fwd merging 124 $scopeinfo cells (from group of 126) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input18_A_gate.
+      Merging cells ANTENNA_input25_A_gate and ANTENNA_input32_A_gate.
+      Merging cells ANTENNA_input4_A_gate and FILLER_0_126_gate.
+      Merging cells FILLER_0_81_gate and FILLER_10_29_gate.
+      Merging cells FILLER_11_221_gate and FILLER_13_122_gate.
+      Merging cells FILLER_14_192_gate and FILLER_15_103_gate.
+      Merging cells FILLER_15_90_gate and FILLER_16_70_gate.
+      Merging cells FILLER_18_193_gate and FILLER_19_225_gate.
+      Merging cells FILLER_1_217_gate and FILLER_20_173_gate.
+      Merging cells FILLER_21_40_gate and FILLER_22_197_gate.
+      Merging cells FILLER_23_103_gate and FILLER_23_57_gate.
+      Merging cells FILLER_25_106_gate and FILLER_25_50_gate.
+      Merging cells FILLER_27_113_gate and FILLER_28_189_gate.
+      Merging cells FILLER_29_210_gate and FILLER_2_53_gate.
+      Merging cells FILLER_31_149_gate and FILLER_32_20_gate.
+      Merging cells FILLER_33_93_gate and FILLER_34_51_gate.
+      Merging cells FILLER_35_214_gate and FILLER_36_249_gate.
+      Merging cells FILLER_37_93_gate and FILLER_38_85_gate.
+      Merging cells FILLER_39_77_gate and FILLER_3_57_gate.
+      Merging cells FILLER_41_221_gate and FILLER_42_181_gate.
+      Merging cells FILLER_4_197_gate and FILLER_5_217_gate.
+      Merging cells FILLER_6_193_gate and FILLER_8_110_gate.
+      Merging cells FILLER_9_169_gate and PHY_EDGE_ROW_10_Left_53_gate.
+      Merging cells PHY_EDGE_ROW_14_Left_57_gate and PHY_EDGE_ROW_18_Left_61_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_25_Left_68_gate.
+      Merging cells PHY_EDGE_ROW_29_Left_72_gate and PHY_EDGE_ROW_32_Left_75_gate.
+      Merging cells PHY_EDGE_ROW_36_Left_79_gate and PHY_EDGE_ROW_3_Left_46_gate.
+      Merging cells PHY_EDGE_ROW_4_Left_47_gate and PHY_EDGE_ROW_8_Left_51_gate.
+      Merging cells _408__gate and _416__gate.
+      Merging cells _424__gate and _432__gate.
+      Merging cells _440__gate and _448__gate.
+      Merging cells _456__gate and _464__gate.
+      Merging cells _472__gate and _480__gate.
+      Merging cells _488__gate and _496__gate.
+      Merging cells _504__gate and _512__gate.
+      Merging cells _520__gate and _528__gate.
+      Merging cells _536__gate and _544__gate.
+      Merging cells _552__gate and _560__gate.
+      Merging cells _568__gate and _576__gate.
+      Merging cells _584__gate and _592__gate.
+      Merging cells _600__gate and _608__gate.
+      Merging cells _616__gate and _624__gate.
+      Merging cells _632__gate and _640__gate.
+      Merging cells _648__gate and _656__gate.
+      Merging cells _664__gate and _672__gate.
+      Merging cells _680__gate and _688__gate.
+      Merging cells _696__gate and _704__gate.
+      Merging cells _712__gate and _720__gate.
+      Merging cells _728__gate and _736__gate.
+      Merging cells _744__gate and _752__gate.
+      Merging cells _760__gate and _768__gate.
+      Merging cells _776__gate and _784__gate.
+      Merging cells _792__gate and _800__gate.
+      Merging cells _808__gate and _816__gate.
+      Merging cells _824__gate and _832__gate.
+      Merging cells _840__gate and _848__gate.
+      Merging cells _856__gate and _864__gate.
+      Merging cells _872__gate and _880__gate.
+      Merging cells clkload1_gate and input15_gate.
+      Merging cells input22_gate and input3_gate.
+      Merging cells input37_gate and output39_gate.
+      Merging cells output47_gate and output55_gate.
+  Starting iteration 5.
+    Fwd merging 62 $scopeinfo cells (from group of 64) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input25_A_gate.
+      Merging cells ANTENNA_input4_A_gate and FILLER_0_81_gate.
+      Merging cells FILLER_11_221_gate and FILLER_14_192_gate.
+      Merging cells FILLER_15_90_gate and FILLER_18_193_gate.
+      Merging cells FILLER_1_217_gate and FILLER_21_40_gate.
+      Merging cells FILLER_23_103_gate and FILLER_25_106_gate.
+      Merging cells FILLER_27_113_gate and FILLER_29_210_gate.
+      Merging cells FILLER_31_149_gate and FILLER_33_93_gate.
+      Merging cells FILLER_35_214_gate and FILLER_37_93_gate.
+      Merging cells FILLER_39_77_gate and FILLER_41_221_gate.
+      Merging cells FILLER_4_197_gate and FILLER_6_193_gate.
+      Merging cells FILLER_9_169_gate and PHY_EDGE_ROW_14_Left_57_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_29_Left_72_gate.
+      Merging cells PHY_EDGE_ROW_36_Left_79_gate and PHY_EDGE_ROW_4_Left_47_gate.
+      Merging cells _408__gate and _424__gate.
+      Merging cells _440__gate and _456__gate.
+      Merging cells _472__gate and _488__gate.
+      Merging cells _504__gate and _520__gate.
+      Merging cells _536__gate and _552__gate.
+      Merging cells _568__gate and _584__gate.
+      Merging cells _600__gate and _616__gate.
+      Merging cells _632__gate and _648__gate.
+      Merging cells _664__gate and _680__gate.
+      Merging cells _696__gate and _712__gate.
+      Merging cells _728__gate and _744__gate.
+      Merging cells _760__gate and _776__gate.
+      Merging cells _792__gate and _808__gate.
+      Merging cells _824__gate and _840__gate.
+      Merging cells _856__gate and _872__gate.
+      Merging cells clkload1_gate and input22_gate.
+      Merging cells input37_gate and output47_gate.
+  Starting iteration 6.
+    Fwd merging 30 $scopeinfo cells (from group of 33) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and ANTENNA_input4_A_gate.
+      Merging cells FILLER_11_221_gate and FILLER_15_90_gate.
+      Merging cells FILLER_1_217_gate and FILLER_23_103_gate.
+      Merging cells FILLER_27_113_gate and FILLER_31_149_gate.
+      Merging cells FILLER_35_214_gate and FILLER_39_77_gate.
+      Merging cells FILLER_4_197_gate and FILLER_9_169_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and PHY_EDGE_ROW_36_Left_79_gate.
+      Merging cells _408__gate and _440__gate.
+      Merging cells _472__gate and _504__gate.
+      Merging cells _536__gate and _568__gate.
+      Merging cells _600__gate and _632__gate.
+      Merging cells _664__gate and _696__gate.
+      Merging cells _728__gate and _760__gate.
+      Merging cells _792__gate and _824__gate.
+      Merging cells _856__gate and clkload1_gate.
+  Starting iteration 7.
+    Fwd merging 16 $scopeinfo cells (from group of 18) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and FILLER_11_221_gate.
+      Merging cells FILLER_1_217_gate and FILLER_27_113_gate.
+      Merging cells FILLER_35_214_gate and FILLER_4_197_gate.
+      Merging cells PHY_EDGE_ROW_21_Left_64_gate and _408__gate.
+      Merging cells _472__gate and _536__gate.
+      Merging cells _600__gate and _664__gate.
+      Merging cells _728__gate and _792__gate.
+      Merging cells _856__gate and input37_gate.
+  Starting iteration 8.
+    Fwd merging 8 $scopeinfo cells (from group of 10) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and FILLER_1_217_gate.
+      Merging cells FILLER_35_214_gate and PHY_EDGE_ROW_21_Left_64_gate.
+      Merging cells _472__gate and _600__gate.
+      Merging cells _728__gate and _856__gate.
+  Starting iteration 9.
+    Fwd merging 4 $scopeinfo cells (from group of 6) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and FILLER_35_214_gate.
+      Merging cells _472__gate and _728__gate.
+  Starting iteration 10.
+    Fwd merging 2 $scopeinfo cells (from group of 4) using strategy deduplicate:
+      Merging cells ANTENNA_input10_A_gate and _472__gate.
+  Starting iteration 11.
+    Fwd merging 2 $scopeinfo cells (from group of 3) using strategy gold-gate-pairs:
+      Merging cells u_clock_gate_gold and ANTENNA_input10_A_gate.
+  Starting iteration 12.
+    Fwd merging 2 $scopeinfo cells (from group of 2) using strategy gold-guess:
+      Merging cells u_clock_gate_gold and u_clock_gate.u_icg.
+  Starting iteration 13.
+    Nothing to merge.
+  Performed a total of 992 merges in module equiv.
+
+24. Executing EQUIV_SIMPLE pass.
+Found 25 unproven $equiv cells (10 groups) in equiv:
+ Grouping SAT models for \y:
+  Trying to prove $equiv for \y [0]: success!
+  Trying to prove $equiv for \y [1]: success!
+  Trying to prove $equiv for \y [2]: success!
+  Trying to prove $equiv for \y [3]: success!
+  Trying to prove $equiv for \y [4]: success!
+  Trying to prove $equiv for \y [5]: success!
+  Trying to prove $equiv for \y [6]: success!
+  Trying to prove $equiv for \y [7]: success!
+  Trying to prove $equiv for \y [8]: success!
+  Trying to prove $equiv for \y [9]: success!
+  Trying to prove $equiv for \y [10]: success!
+  Trying to prove $equiv for \y [11]: success!
+  Trying to prove $equiv for \y [12]: success!
+  Trying to prove $equiv for \y [13]: success!
+  Trying to prove $equiv for \y [14]: success!
+  Trying to prove $equiv for \y [15]: success!
+  Trying to prove $equiv for \flag_z: success!
+  Trying to prove $equiv for \flag_c: success!
+  Trying to prove $equiv for \flag_n: success!
+  Trying to prove $equiv for \flag_v: success!
+  Trying to prove $equiv for \c_c: success!
+  Trying to prove $equiv for \u_clock_gate.u_icg.CLK: success!
+  Trying to prove $equiv for \u_clock_gate.u_icg.GATE: success!
+  Trying to prove $equiv for \u_clock_gate.u_icg.GCLK: success!
+  Trying to prove $equiv for \u_core.v: success!
+Proved 25 previously unproven $equiv cells.
+
+25. Executing EQUIV_INDUCT pass.
+No selected unproven $equiv cells found in equiv.
+Proved 0 previously unproven $equiv cells.
+
+26. Executing EQUIV_STATUS pass.
+Found 25 $equiv cells in equiv:
+  Of those cells 25 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: 3daa2cb2fd, CPU: user 0.76s system 0.07s, MEM: 68.65 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Time spent: 45% 1x equiv_simple (0 sec), 17% 2x read_liberty (0 sec), ...

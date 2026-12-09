@@ -1,0 +1,19 @@
+---- functional coverage (executed ops: count | flag bins seen as 0/1)
+op  0 :    376 | z 01  c 01  n 01  v 01
+op  1 :    374 | z 01  c 01  n 01  v 01
+op  2 :    352 | z 01  c 0-  n 01  v 0-
+op  3 :    358 | z 01  c 0-  n 01  v 0-
+op  4 :    363 | z 01  c 0-  n 01  v 0-
+op  5 :    357 | z 01  c 0-  n 01  v 0-
+op  6 :    359 | z 01  c 0-  n 01  v 0-
+op  7 :    328 | z 01  c 0-  n 01  v 0-
+op  8 :    362 | z 01  c 01  n 01  v 0-
+op  9 :    369 | z 01  c 01  n 01  v 0-
+op 10 :    351 | z 01  c 01  n 01  v 0-
+op 11 :    354 | z 01  c 01  n 01  v 01
+op 12 :    342 | z 01  c 01  n 01  v 01
+op 13 :    331 | z 01  c 0-  n 01  v 0-
+op 14 :    335 | z 01  c 01  n 0-  v 01
+op 15 :    347 | z 01  c 01  n 0-  v 01
+TB_PASS : 6669 cycles checked, 0 errors
+tb/tb_alu16.v:229: $finish called at 666900000 (1ps)

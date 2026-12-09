@@ -1,0 +1,20 @@
+{
+  "DESIGN_NAME": "alu16_top",
+  "VERILOG_FILES": [
+    "dir::../rtl/alu16_top.v",
+    "dir::../rtl/alu16_core.v",
+    "dir::../rtl/clock_gate.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 15,
+  "PNR_SDC_FILE": "dir::../constraints/alu16.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../constraints/alu16.sdc",
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "FP_PDN_VPITCH": 40,
+  "FP_PDN_HPITCH": 40,
+  "DIODE_ON_PORTS": "in",
+  "RUN_ANTENNA_REPAIR": true,
+  "LINTER_INCLUDE_PDK_MODELS": true
+}

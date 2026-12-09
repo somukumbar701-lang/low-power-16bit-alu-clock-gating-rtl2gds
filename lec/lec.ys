@@ -1,0 +1,29 @@
+# Logic equivalence: RTL (gold) vs final P&R netlist (gate). Filled by make lec
+read_verilog -sv @DEFINES@ rtl/clock_gate.v rtl/alu16_core.v rtl/alu16_top.v lec/sky130_icg_bb.v
+hierarchy -check -top alu16_top
+proc
+flatten
+opt_clean
+opt_merge -share_all
+async2sync
+design -stash gold
+
+read_liberty -ignore_miss_func @LIB@
+read_verilog -sv lec/sky130_icg_bb.v lec/sky130_phys_stubs.v
+read_verilog @NETLIST@
+hierarchy -check -top alu16_top
+proc
+flatten
+opt_clean
+opt_merge -share_all
+async2sync
+design -stash gate
+
+design -copy-from gold -as gold alu16_top
+design -copy-from gate -as gate alu16_top
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_struct -icells
+equiv_simple -seq 5
+equiv_induct -seq 5
+equiv_status -assert
